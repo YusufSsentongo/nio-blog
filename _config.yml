@@ -3,6 +3,8 @@ title: NIO
 tagline: "Note, Idealize & Observe"
 description: Thoughts on the things worth noticing, learning, and coming back to.
 author: Ssentongo Yusuf
+# Set an email address to enable the contact link and email comments.
+email: ""
 author_details: Engineering
 # For username.github.io leave this empty. For a project repository,
 # set it to /your-repository-name (without a trailing slash).
