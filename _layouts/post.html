@@ -21,6 +21,7 @@ layout: default
   </nav>
   <div class="prose">{{ content }}</div>
   {% include post-downloads.html %}
+  {% include post-series.html %}
   {% assign related_pages = site.pages | where: 'is_post', true | sort: 'date' | reverse %}
   {% assign related_count = 0 %}
   {% assign related_markup = '' %}
