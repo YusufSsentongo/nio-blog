@@ -32,7 +32,6 @@ layout: post
 title: "My first post"
 category: "Notes"
 description: "A short summary of my post."
-read_time: 4
 topics: [maths]
 is_post: true
 date: 2026-12-16 00:00:00 +0300
@@ -46,6 +45,8 @@ Your writing goes here. **Bold** and *italic* work.
 
 More of your story.
 ```
+
+Reading times are estimated automatically from the article body at 225 words per minute, rounded up to at least one minute. The featured story and article use the same estimate. For technical articles, optionally add `read_time: 12` (a positive whole number of minutes) to the front matter to override it. Removing the field returns to the automatic estimate. Estimates include words in code and equations, so adjust when useful.
 
 Use an existing topic abbreviation from `topics.md`; readers see the full topic name. The `thumbnail` is optional. When you do not have a post-specific thumbnail, you can use the generic `/assets/images/default-post.svg` fallback if that file is present. In the article body, reference local images using Jekyll's `relative_url` filter, for example:
 
