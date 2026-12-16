@@ -8,6 +8,8 @@ is_post: true
 date: 2026-12-16 10:00:00 +0300
 permalink: /writing/2026/12/16/basic-physics-for-game-development/
 thumbnail: /posts/basic-physics-for-game-development/images/thumbnail.svg
+social_image: /posts/basic-physics-for-game-development/images/social-preview.jpg
+social_image_alt: "A ball follows a curved path above a ground line"
 ---
 
 A game character jumps, a ball arcs toward a goal, or a crate slides across a floor. These motions look natural when the game updates position according to simple physical rules. The aim is not always to copy reality exactly; it is to make movement understandable, consistent and fun.
