@@ -25,6 +25,7 @@ layout: default
     <ul></ul>
   </nav>
   <div class="prose">{{ content }}</div>
+  {% include references.html %}
   {% include post-downloads.html %}
   {% include post-series.html %}
   {% assign related_pages = site.pages | where: 'is_post', true | sort: 'date' | reverse %}
