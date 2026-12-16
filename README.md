@@ -88,3 +88,14 @@ The topic names appear on the site, not the abbreviations. Use an existing uniqu
 ## Contact and comments
 
 Change `email` in `_config.yml` to update the address used by the contact page and comment form. A comment opens the visitor's email application as a draft; the visitor must send it. Comments arrive privately by email and do not appear publicly on the blog. No comment data is stored on the site.
+
+## PDF and ZIP downloads
+
+For a post in `posts/my-post/article.md`, create a folder named `file` inside `posts/my-post/` and add either or both files with these exact lowercase names:
+
+```text
+posts/my-post/file/pdf.pdf
+posts/my-post/file/zip.zip
+```
+
+Commit the actual PDF and ZIP to the repository. The post's Downloads section automatically enables each file independently after the site rebuilds. Files that are absent are marked unavailable. The browser is asked to save each download using the post title and its corresponding extension.
