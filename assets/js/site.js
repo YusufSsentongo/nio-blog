@@ -1,4 +1,17 @@
 (() => {
+  const topicDropdown = document.querySelector('.topic-dropdown');
+  if (topicDropdown) {
+    document.addEventListener('click', (event) => {
+      if (topicDropdown.open && !topicDropdown.contains(event.target)) topicDropdown.open = false;
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && topicDropdown.open) {
+        topicDropdown.open = false;
+        topicDropdown.querySelector('summary').focus();
+      }
+    });
+  }
+
   const topicLinks = Array.from(document.querySelectorAll('[data-topic-target]'));
   const updateTopicSelection = () => {
     const selected = window.location.hash.slice(1);

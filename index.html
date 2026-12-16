@@ -27,11 +27,14 @@ layout: default
 {% if topics_page and topics_page.topics %}
 <section class="home-topics" aria-labelledby="home-topics-heading">
   <div class="sectionhead"><h2 id="home-topics-heading">Explore by topic</h2><a class="topic-all" href="{{ '/topics/' | relative_url }}">All topics <span aria-hidden="true">↗</span></a></div>
-  <nav class="topic-menu" aria-label="Explore writing by topic">
-    {% for topic in topics_page.topics %}
-    <a class="topic-link" data-topic-target="topic-{{ topic.name | slugify }}" href="{{ '/topics/' | relative_url }}#topic-{{ topic.name | slugify }}">{{ topic.name | escape }}</a>
-    {% endfor %}
-  </nav>
+  <details class="topic-dropdown">
+    <summary>Choose a topic</summary>
+    <nav class="topic-dropdown-list" aria-label="Explore writing by topic">
+      {% for topic in topics_page.topics %}
+      <a class="topic-link" data-topic-target="topic-{{ topic.name | slugify }}" href="{{ '/topics/' | relative_url }}#topic-{{ topic.name | slugify }}">{{ topic.name | escape }}</a>
+      {% endfor %}
+    </nav>
+  </details>
 </section>
 {% endif %}
 <nav class="topic-menu discovery-links" aria-label="More ways to explore writing">
