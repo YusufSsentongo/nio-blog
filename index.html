@@ -1,0 +1,20 @@
+---
+layout: default
+---
+<section class="hero">
+  <div><div class="eyebrow">A personal collection of ideas</div><h1>Room to think.<br>Space to write.</h1><p>{{ site.description | escape }}</p></div>
+  <aside class="hero-aside"><strong>A little corner of the web.</strong><br>Written slowly, read whenever.</aside>
+</section>
+{% assign featured = site.posts.first %}
+{% if featured %}
+<div class="sectionhead"><h2>Featured story</h2><span>Latest post</span></div>
+<article class="featured">
+  <div class="feature-text"><div class="tag">{{ featured.category | default: 'Writing' | escape }}{% if featured.read_time %} &nbsp; · &nbsp; {{ featured.read_time | escape }} min read{% endif %}</div><h3>{{ featured.title | escape }}</h3><p>{{ featured.description | default: featured.excerpt | strip_html | truncate: 155 | escape }}</p><a class="read" href="{{ featured.url | relative_url }}">Read the story <span>↗</span></a></div>
+  <div class="art" aria-hidden="true"><svg viewBox="0 0 500 330" preserveAspectRatio="xMidYMid slice"><rect width="500" height="330" fill="#e4e4e1"/><circle cx="250" cy="160" r="112" fill="none" stroke="#a5a5a0" stroke-width=".8"/><circle cx="250" cy="160" r="88" fill="none" stroke="#a5a5a0" stroke-width=".8"/><circle cx="250" cy="160" r="64" fill="none" stroke="#a5a5a0" stroke-width=".8"/><circle cx="250" cy="160" r="40" fill="none" stroke="#a5a5a0" stroke-width=".8"/><circle cx="250" cy="160" r="16" fill="#8c8c88"/><path d="M40 160h420M250 -30v380" stroke="#bdbdb9" stroke-width=".6"/></svg><span class="art-label">Figure 01 / A little perspective</span></div>
+</article>
+{% endif %}
+<section id="writing"><div class="sectionhead listhead"><h2>Recent writing</h2><span>{{ site.posts.size }} {% if site.posts.size == 1 %}story{% else %}stories{% endif %}</span></div>
+{% for post in site.posts %}
+<article class="post"><div class="date"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%B %-d, %Y' }}</time></div><div><h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3><p>{{ post.description | default: post.excerpt | strip_html | truncate: 150 | escape }}</p></div><a class="post-arrow" href="{{ post.url | relative_url }}" aria-label="Read {{ post.title | escape }}">↗</a></article>
+{% else %}<p class="empty">Your stories will appear here when you add posts.</p>{% endfor %}
+</section>
