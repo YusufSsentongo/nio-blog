@@ -9,6 +9,8 @@ topics:
     abbreviation: draw
   - name: Mathematics
     abbreviation: maths
+  - name: Physics
+    abbreviation: physics
 ---
 {% assign all_posts = site.pages | where: 'is_post', true | sort: 'date' | reverse %}
 {% assign now_epoch = site.time | date: '%s' | plus: 0 %}
