@@ -50,6 +50,7 @@
   <meta name="twitter:image:alt" content="{{ preview_image_alt | escape }}">
   <link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }} RSS feed" href="{{ '/feed.xml' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
+  {% if page.url == "/" %}<link rel="stylesheet" href="{{ '/assets/css/topic-dropdown.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">{% endif %}
   <link rel="stylesheet" href="{{ '/assets/css/reading-settings.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
   <link rel="stylesheet" href="{{ '/assets/css/post-downloads.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
   <link rel="stylesheet" href="{{ '/assets/css/bookmarks.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
