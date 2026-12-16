@@ -23,9 +23,9 @@ The good news is that we do not need to master every branch of mathematics befor
 
 Imagine a simple game viewed from above. We can describe a character's position using two numbers: an x-coordinate and a y-coordinate.
 
-The position (100, 50), for example, could mean 100 pixels to the right and 50 pixels down from the top-left corner of the screen. Many screen systems use this convention, although other game coordinate systems use different origins and directions.
+The position $$(100, 50)$$, for example, could mean 100 pixels to the right and 50 pixels down from the top-left corner of the screen. Many screen systems use this convention, although other game coordinate systems use different origins and directions.
 
-If the character moves right by 20 pixels, the new position is (120, 50). If the character moves down by 10 pixels, it becomes (120, 60).
+If the character moves right by 20 pixels, the new position is $$(120, 50)$$. If the character moves down by 10 pixels, it becomes $$(120, 60)$$.
 
 These small changes, repeated many times per second, create movement on the screen.
 
@@ -38,11 +38,15 @@ These small changes, repeated many times per second, create movement on the scre
 
 A vector combines quantities such as horizontal and vertical movement. In a two-dimensional game, we might represent velocity as:
 
-`velocity = (3, 4)`
+$$
+\text{velocity} = (3, 4)
+$$
 
 If those values are in pixels per second, the object moves 3 pixels to the right and 4 pixels down each second. Its speed is the length of the velocity vector:
 
-`speed = √(3² + 4²) = 5 pixels per second`
+$$
+\text{speed} = \sqrt{3^2 + 4^2} = 5\ \text{pixels per second}
+$$
 
 Vectors are useful because movement is rarely limited to one direction. A character might walk diagonally, a projectile might travel towards a target, or a car might turn while moving forward.
 
@@ -53,11 +57,11 @@ Vectors are useful because movement is rarely limited to one direction. A charac
 
 ### Keeping diagonal movement fair
 
-Suppose pressing right produces a movement vector of (1, 0), while pressing down produces (0, 1). Pressing both might give (1, 1).
+Suppose pressing right produces a movement vector of $$(1, 0)$$, while pressing down produces $$(0, 1)$$. Pressing both might give $$(1, 1)$$.
 
-The length of (1, 1) is approximately 1.41, so the character would move about 41% faster diagonally if we used it without adjustment. To prevent this, we can **normalise** the vector: divide it by its length to keep the direction but give it a length of one.
+The length of $$(1, 1)$$ is approximately 1.41, so the character would move about 41% faster diagonally if we used it without adjustment. To prevent this, we can **normalise** the vector: divide it by its length to keep the direction but give it a length of one.
 
-Then we multiply by the intended speed. If there is no input, the vector is (0, 0), so we leave it alone rather than dividing by zero.
+Then we multiply by the intended speed. If there is no input, the vector is $$(0, 0)$$, so we leave it alone rather than dividing by zero.
 
 ## Time: making movement consistent
 
@@ -65,22 +69,31 @@ A game updates repeatedly. Each update advances the game world by a small amount
 
 A basic position update is:
 
-`new position = current position + velocity × delta time`
+$$
+\text{new position} = \text{current position} + \text{velocity} \times \text{delta time}
+$$
 
 Suppose a character moves at 120 pixels per second. If an update represents 0.02 seconds, the character moves:
 
-`120 × 0.02 = 2.4 pixels`
+$$
+120 \times 0.02 = 2.4\ \text{pixels}
+$$
 
 Using elapsed time helps keep movement consistent across different frame rates. Without it, moving a fixed number of pixels per frame would make the game run faster on a device displaying more frames per second.
 
 ## Trigonometry: moving at an angle
 
-Angles become useful when an object can point or move in different directions. If an object moves at speed `s` and angle `θ`, its horizontal and vertical velocity components can be calculated as:
+Angles become useful when an object can point or move in different directions. If an object moves at speed $$s$$ and angle $$\theta$$, its horizontal and vertical velocity components can be calculated as:
 
-`velocity x = s × cos(θ)`  
-`velocity y = s × sin(θ)`
+$$
+\text{velocity}_x = s \times \cos(\theta)
+$$
 
-For example, at an angle of 0 degrees, cosine is 1 and sine is 0, so the movement is entirely horizontal. At 90 degrees, it is entirely vertical. The apparent direction on screen depends on the coordinate convention: if positive y points down, positive vertical velocity moves down.
+$$
+\text{velocity}_y = s \times \sin(\theta)
+$$
+
+For example, at an angle of $$0^\circ$$, cosine is 1 and sine is 0, so the movement is entirely horizontal. At $$90^\circ$$, it is entirely vertical. The apparent direction on screen depends on the coordinate convention: if positive y points down, positive vertical velocity moves down.
 
 This idea can be used to move a car in the direction it faces, fire a projectile, or rotate an enemy towards the player. Many programming libraries expect angles in radians, so the angle units matter too.
 
@@ -110,7 +123,9 @@ Velocity describes how position changes. **Acceleration** describes how velocity
 
 A simple update for vertical motion might be:
 
-`new vertical velocity = current vertical velocity + gravity × delta time`
+$$
+\text{new vertical velocity} = \text{current vertical velocity} + \text{gravity} \times \text{delta time}
+$$
 
 We can then use the updated velocity to change position. Repeating this creates an object that speeds up as it falls. A jump can start with an upward velocity; gravity then slows the rise and pulls the character back down.
 
@@ -118,7 +133,7 @@ This is an approximation, not a complete simulation of the real world. In games,
 
 ## From two dimensions to three
 
-A three-dimensional game adds another coordinate, commonly called z. Position becomes something like (x, y, z), and we can use vectors to describe movement through space in three directions.
+A three-dimensional game adds another coordinate, commonly called z. Position becomes something like $$(x, y, z)$$, and we can use vectors to describe movement through space in three directions.
 
 A camera also needs to turn the positions of objects in the game world into positions on a two-dimensional screen. Perspective makes distant objects appear smaller and closer objects appear larger.
 
