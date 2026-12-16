@@ -5,7 +5,12 @@ category: "Mathematics"
 topics: [game, maths]
 description: "How coordinates, vectors and simple equations bring virtual worlds to life."
 read_time: 7
+is_post: true
+date: 2026-12-16 00:00:00 +0300
+permalink: /writing/2026/12/16/mathematics-for-game-development/
+thumbnail: /posts/mathematics-for-game-development/images/vector-addition.svg
 ---
+
 
 A game may begin as an idea: a character exploring a city, a car racing along a road, or a ball bouncing across a room. But to turn that idea into something playable, the computer needs precise instructions.
 
@@ -23,6 +28,11 @@ If the character moves right by 20 pixels, the new position is (120, 50). If the
 
 These small changes, repeated many times per second, create movement on the screen.
 
+<figure class="post-figure">
+  <img src="{{ '/posts/mathematics-for-game-development/images/Cartesian-coordinate-system.svg' | relative_url }}" alt="Cartesian coordinate plane with horizontal x-axis and vertical y-axis">
+  <figcaption class="image-credit">A mathematical Cartesian plane has positive y upward, unlike many screen coordinate systems where y increases downward. Diagram: Kbolino, <a href="https://commons.wikimedia.org/wiki/File:Cartesian-coordinate-system.svg">Wikimedia Commons</a>, released to the <a href="https://creativecommons.org/publicdomain/mark/1.0/">public domain</a>.</figcaption>
+</figure>
+
 ## Vectors: describing direction and movement
 
 A vector combines quantities such as horizontal and vertical movement. In a two-dimensional game, we might represent velocity as:
@@ -34,6 +44,11 @@ If those values are in pixels per second, the object moves 3 pixels to the right
 `speed = √(3² + 4²) = 5 pixels per second`
 
 Vectors are useful because movement is rarely limited to one direction. A character might walk diagonally, a projectile might travel towards a target, or a car might turn while moving forward.
+
+<figure class="post-figure">
+  <img src="{{ '/posts/mathematics-for-game-development/images/vector-addition.svg' | relative_url }}" alt="Two vectors shown head-to-tail and their resultant vector">
+  <figcaption class="image-credit">Vector addition shown geometrically. Booyabazooka (author assumed on Commons), <a href="https://commons.wikimedia.org/wiki/File:Vector_Addition.svg">Wikimedia Commons</a>, released to the <a href="https://creativecommons.org/publicdomain/mark/1.0/">public domain</a>.</figcaption>
+</figure>
 
 ### Keeping diagonal movement fair
 
@@ -68,6 +83,11 @@ For example, at an angle of 0 degrees, cosine is 1 and sine is 0, so the movemen
 
 This idea can be used to move a car in the direction it faces, fire a projectile, or rotate an enemy towards the player. Many programming libraries expect angles in radians, so the angle units matter too.
 
+<figure class="post-figure">
+  <img src="{{ '/posts/mathematics-for-game-development/images/unit-circle.svg' | relative_url }}" alt="Unit-circle triangle showing an angle and the sine and cosine components">
+  <figcaption class="image-credit">The unit-circle triangle relates an angle to its cosine and sine components. Stephan Kulla, <a href="https://commons.wikimedia.org/wiki/File:Sinus_und_Kosinus_am_Einheitskreis_1.svg">Wikimedia Commons</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</figcaption>
+</figure>
+
 ## Collision detection: knowing when objects meet
 
 A game must often decide whether two objects overlap. Has the player touched a wall? Did a projectile hit an enemy? Has a car reached an obstacle?
@@ -75,6 +95,11 @@ A game must often decide whether two objects overlap. Has the player touched a w
 One simple method is to surround each object with a rectangle. Two rectangles overlap when their horizontal ranges overlap *and* their vertical ranges overlap. This approach is fast and works well for many objects, though a rectangle may not match an irregular shape perfectly.
 
 For circular objects, we can compare the distance between their centres with the sum of their radii. If the distance is smaller, the circles overlap. If it equals the sum, they just touch.
+
+<figure class="post-figure">
+  <img src="{{ '/posts/mathematics-for-game-development/images/Two_overlapping_circles_with_small_distance.svg' | relative_url }}" alt="Two overlapping circles with distance between centres smaller than the sum of their radii">
+  <figcaption class="image-credit">Two circles overlap when their centre distance is less than the sum of their radii. R. J. Mathar, <a href="https://commons.wikimedia.org/wiki/File:Two_overlapping_circles_with_small_distance.svg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</figcaption>
+</figure>
 
 Collision detection tells us that contact has occurred. The game still needs a response: stop the player, reduce health, play a sound, or bounce an object away.
 

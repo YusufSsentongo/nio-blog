@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Abstract grayscale rings and lines">
+  <rect width="800" height="520" fill="#e7e7e4"/>
+  <path d="M0 260h800M400 0v520" stroke="#c3c3bf" stroke-width="2"/>
+  <circle cx="400" cy="250" r="184" fill="none" stroke="#999995" stroke-width="2"/>
+  <circle cx="400" cy="250" r="145" fill="none" stroke="#aaa9a5" stroke-width="2"/>
+  <circle cx="400" cy="250" r="106" fill="none" stroke="#999995" stroke-width="2"/>
+  <circle cx="400" cy="250" r="67" fill="none" stroke="#aaa9a5" stroke-width="2"/>
+  <circle cx="400" cy="250" r="20" fill="#82827e"/>
+  <path d="M86 430 714 80" fill="none" stroke="#c3c3bf" stroke-width="2"/>
+</svg>
