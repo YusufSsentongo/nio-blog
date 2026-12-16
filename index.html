@@ -1,18 +1,20 @@
 ---
 layout: default
 ---
-<div class="topline"><span class="micro">A personal collection of ideas</span><span class="micro topline-right">Notes on things worth noticing</span></div>
-<section class="hero" aria-labelledby="hero-title">
-  <div class="hero-copy"><span class="eyebrow">A space for questions</span><h1 id="hero-title">Room to think.<br>Space to write.</h1><p>{{ site.description | escape }}</p></div>
-  <figure class="hero-art">
-    <svg class="figure" viewBox="0 0 440 310" role="img" aria-labelledby="figure-title"><title id="figure-title">An abstract line diagram inspired by fluid flow</title><rect width="440" height="310" fill="#f0f0ec"/><g stroke="#d4d4cf" stroke-width=".6"><path d="M0 52H440M0 104H440M0 156H440M0 208H440M0 260H440M55 0V310M110 0V310M165 0V310M220 0V310M275 0V310M330 0V310M385 0V310"/></g><g fill="none" stroke="#777773" stroke-width="1"><path d="M-20 69C70 69 105 73 141 85S195 116 220 116 265 99 300 85 373 69 460 69"/><path d="M-20 95C65 95 107 99 140 111S184 139 220 139 267 123 300 111 375 95 460 95"/><path d="M-20 121C67 121 104 125 136 137S178 155 220 155 272 150 304 138 375 121 460 121"/><path d="M-20 155C74 155 100 160 132 170S179 177 220 177 268 181 303 171 373 155 460 155"/><path d="M-20 189C64 189 104 192 139 204S185 224 220 224 266 215 301 204 373 189 460 189"/><path d="M-20 215C71 215 107 220 141 232S194 248 220 248 268 244 301 232 378 215 460 215"/></g><circle cx="220" cy="157" r="31" fill="#f0f0ec" stroke="#282828" stroke-width="1.1"/><circle cx="220" cy="157" r="2" fill="#282828"/><path d="M220 113v88M176 157h88" stroke="#81817c" stroke-width=".6" stroke-dasharray="3 4"/><text x="15" y="23" font-family="monospace" font-size="9" fill="#72726d">FIELD STUDY / 01</text><text x="353" y="291" font-family="monospace" font-size="9" fill="#72726d">NIO — FIG. 01</text></svg>
-    <figcaption class="figcaption"><span>FIG. 01 / A LITTLE PERSPECTIVE</span><span>ILLUSTRATION</span></figcaption>
-  </figure>
+<section class="hero">
+  <div><div class="eyebrow">A personal collection of ideas</div><h1>Room to think.<br>Space to write.</h1><p>{{ site.description | escape }}</p></div>
+  <aside class="hero-aside"><strong>A little corner of the web.</strong><br>Written slowly, read whenever.</aside>
 </section>
-<section class="section" id="writing">
-  <div class="sectionhead"><div><div class="eyebrow notebook-label">The notebook</div><h2>Recent writing</h2></div><span class="label">{% if site.posts.size < 10 %}0{% endif %}{{ site.posts.size }} {% if site.posts.size == 1 %}entry{% else %}entries{% endif %}</span></div>
-  {% for post in site.posts %}
-  <article class="entry"><span class="entry-num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }} /</span><div class="entry-main"><h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3><p>{{ post.description | default: post.excerpt | strip_html | truncate: 155 | escape }}</p></div><div class="entry-meta">{{ post.category | default: 'Writing' | escape }}<br><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time>{% if post.read_time %}<br>{{ post.read_time | escape }} min read{% endif %}</div><a class="arrow" href="{{ post.url | relative_url }}" aria-label="Read {{ post.title | escape }}">↗</a></article>
-  {% else %}<p class="empty">Your stories will appear here when you add posts.</p>{% endfor %}
+{% assign featured = site.posts.first %}
+{% if featured %}
+<div class="sectionhead"><h2>Featured story</h2><span>Latest post</span></div>
+<article class="featured">
+  <div class="feature-text"><div class="tag">{{ featured.category | default: 'Writing' | escape }}{% if featured.read_time %} &nbsp; · &nbsp; {{ featured.read_time | escape }} min read{% endif %}</div><h3>{{ featured.title | escape }}</h3><p>{{ featured.description | default: featured.excerpt | strip_html | truncate: 155 | escape }}</p><a class="read" href="{{ featured.url | relative_url }}">Read the story <span>↗</span></a></div>
+  <div class="art" aria-hidden="true"><svg viewBox="0 0 500 330" preserveAspectRatio="xMidYMid slice"><rect width="500" height="330" fill="#e4e4e1"/><circle cx="250" cy="160" r="112" fill="none" stroke="#a5a5a0" stroke-width=".8"/><circle cx="250" cy="160" r="88" fill="none" stroke="#a5a5a0" stroke-width=".8"/><circle cx="250" cy="160" r="64" fill="none" stroke="#a5a5a0" stroke-width=".8"/><circle cx="250" cy="160" r="40" fill="none" stroke="#a5a5a0" stroke-width=".8"/><circle cx="250" cy="160" r="16" fill="#8c8c88"/><path d="M40 160h420M250 -30v380" stroke="#bdbdb9" stroke-width=".6"/></svg><span class="art-label">Figure 01 / A little perspective</span></div>
+</article>
+{% endif %}
+<section id="writing"><div class="sectionhead listhead"><h2>Recent writing</h2><span>{{ site.posts.size }} {% if site.posts.size == 1 %}story{% else %}stories{% endif %}</span></div>
+{% for post in site.posts %}
+<article class="post"><div class="date"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%B %-d, %Y' }}</time></div><div><h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3><p>{{ post.description | default: post.excerpt | strip_html | truncate: 150 | escape }}</p></div><a class="post-arrow" href="{{ post.url | relative_url }}" aria-label="Read {{ post.title | escape }}">↗</a></article>
+{% else %}<p class="empty">Your stories will appear here when you add posts.</p>{% endfor %}
 </section>
-<div class="bottom-note"><span class="micro">Ideas, observed and explored.</span><span class="micro">{{ site.author | escape }} / {{ site.title | escape }}</span></div>

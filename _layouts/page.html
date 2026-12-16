@@ -1,10 +1,10 @@
 ---
 layout: default
 ---
-<article class="article-wrap about">
+<article class="article">
   <a class="back" href="{{ '/' | relative_url }}">← Back to home</a>
-  <span class="eyebrow article-tag">{{ site.tagline | escape }}</span>
+  <span class="tag">{{ site.tagline | escape }}</span>
   <h1>{{ page.title | escape }}</h1>
-  <div class="byline">{{ site.author | escape }}</div>
+  <div class="meta">{{ site.author | escape }}</div>
   <div class="prose">{{ content }}</div>
 </article>
