@@ -1,0 +1,9 @@
+.share-actions[hidden], .share-manual[hidden] { display:none; }
+.share-actions { display:flex; flex-wrap:wrap; align-items:center; gap:6px 16px; margin:8px 0 0; }
+.share-article { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:6px 10px; border:1px solid var(--line); background:transparent; color:var(--ink); cursor:pointer; font:500 13px/1.4 var(--font-body); }
+.share-article svg { width:16px; height:16px; }
+.share-article:hover { border-color:var(--ink); }
+.share-article:focus-visible, .share-manual input:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+.share-status, .share-manual { color:var(--muted); font:400 13px/1.5 var(--font-body); }
+.share-manual { flex-basis:100%; }
+.share-manual input { display:block; width:100%; max-width:36em; margin-top:4px; padding:8px; border:1px solid var(--line); color:var(--ink); background:var(--paper); font:inherit; }

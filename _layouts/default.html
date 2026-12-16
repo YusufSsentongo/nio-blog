@@ -53,6 +53,8 @@
   <link rel="stylesheet" href="{{ '/assets/css/bookmarks.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
   <script src="{{ '/assets/js/bookmarks.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>
   {% if page.layout == 'post' %}
+  <link rel="stylesheet" href="{{ '/assets/css/article-share.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
+  <script src="{{ '/assets/js/article-share.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>
   <link rel="stylesheet" href="{{ '/assets/css/reading-progress.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
   <link rel="stylesheet" href="{{ '/assets/css/post-contents.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
   <link rel="stylesheet" href="{{ '/assets/css/continue-reading.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
