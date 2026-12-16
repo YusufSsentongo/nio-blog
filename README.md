@@ -98,7 +98,7 @@ posts/my-post/file/pdf.pdf
 posts/my-post/file/zip.zip
 ```
 
-Commit the actual PDF and ZIP to the repository. The post's Downloads section automatically enables each file independently after the site rebuilds. Files that are absent are marked unavailable. The browser is asked to save each download using the post title and its corresponding extension.
+Commit the actual PDF and ZIP to the repository. The post's Downloads section automatically enables each file independently after the site rebuilds. When the PDF is absent, readers can use **Print / save as PDF** to open the browser print dialog and choose a printer or save a PDF; JavaScript is required for the button, but browser print remains available without it. Missing ZIP files are marked unavailable. Actual downloads use the post title and corresponding extension. Article printing uses a clean, printer-friendly layout.
 
 ## RSS feed
 
