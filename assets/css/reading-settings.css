@@ -9,6 +9,9 @@ html[data-text-size="small"] .prose { font-size:calc(var(--nav-reading-size) - 1
 html .prose, html[data-text-size="normal"] .prose { font-size:var(--nav-reading-size); }
 html[data-text-size="large"] .prose { font-size:calc(var(--nav-reading-size) + 4px); }
 html[data-text-size="extra-large"] .prose { font-size:calc(var(--nav-reading-size) + 8px); }
+html[data-line-spacing="compact"] .prose { line-height:1.5; }
+html[data-line-spacing="comfortable"] .prose { line-height:1.85; }
+html[data-line-spacing="spacious"] .prose { line-height:2.1; }
 .reading-settings { position:fixed; right:max(16px, env(safe-area-inset-right)); bottom:max(16px, env(safe-area-inset-bottom)); z-index:100; display:flex; flex-direction:column; align-items:flex-end; gap:10px; font-family:var(--font-body); }
 .settings-toggle { display:flex; align-items:center; justify-content:center; width:48px; height:48px; border:0; border-radius:50%; background:transparent; color:#171717; box-shadow:none; cursor:pointer; font-size:24px; line-height:1; }
 .settings-toggle svg { opacity:0.5; }

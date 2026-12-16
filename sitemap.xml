@@ -1,0 +1,45 @@
+---
+layout: null
+permalink: /sitemap.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {% assign sitemap_now = site.time | date: '%s' | plus: 0 %}
+  {% assign sitemap_url_keys = '|' %}
+  {% assign sitemap_excluded = '|/404.html|/feed.xml|/sitemap.xml|' %}
+  {% assign sitemap_pages = site.pages | sort: 'url' %}
+  {% for sitemap_page in sitemap_pages %}
+    {% assign sitemap_path_key = sitemap_page.url | prepend: '|' | append: '|' %}
+    {% assign sitemap_date = sitemap_page.date | date: '%s' | plus: 0 %}
+    {% assign sitemap_skip = false %}
+    {% if sitemap_excluded contains sitemap_path_key %}{% assign sitemap_skip = true %}{% endif %}
+    {% if sitemap_page.sitemap == false or sitemap_page.published == false %}{% assign sitemap_skip = true %}{% endif %}
+    {% if sitemap_page.is_post %}
+      {% if sitemap_page.date == nil %}{% assign sitemap_skip = true %}{% endif %}
+      {% if sitemap_date > sitemap_now %}{% assign sitemap_skip = true %}{% endif %}
+    {% endif %}
+    {% unless sitemap_skip %}
+      {% capture sitemap_canonical %}{{ sitemap_page.url | absolute_url }}{% endcapture %}
+      {% assign sitemap_key = sitemap_page.url | prepend: '|' | append: '|' %}
+      {% unless sitemap_url_keys contains sitemap_key %}
+        <url><loc>{{ sitemap_canonical | xml_escape }}</loc></url>
+        {% assign sitemap_url_keys = sitemap_url_keys | append: sitemap_key %}
+      {% endunless %}
+    {% endunless %}
+  {% endfor %}
+  {% assign sitemap_posts = site.posts | sort: 'url' %}
+  {% for sitemap_post in sitemap_posts %}
+    {% assign sitemap_path_key = sitemap_post.url | prepend: '|' | append: '|' %}
+    {% assign sitemap_date = sitemap_post.date | date: '%s' | plus: 0 %}
+    {% assign sitemap_skip = false %}
+    {% if sitemap_excluded contains sitemap_path_key %}{% assign sitemap_skip = true %}{% endif %}
+    {% if sitemap_post.published == false or sitemap_post.sitemap == false or sitemap_date > sitemap_now %}{% assign sitemap_skip = true %}{% endif %}
+    {% unless sitemap_skip %}
+      {% assign sitemap_key = sitemap_post.url | prepend: '|' | append: '|' %}
+      {% unless sitemap_url_keys contains sitemap_key %}
+        <url><loc>{{ sitemap_post.url | absolute_url | xml_escape }}</loc></url>
+        {% assign sitemap_url_keys = sitemap_url_keys | append: sitemap_key %}
+      {% endunless %}
+    {% endunless %}
+  {% endfor %}
+</urlset>

@@ -21,26 +21,36 @@
   const form = document.querySelector('.writing-search');
   const input = document.getElementById('writing-search-input');
   const clear = document.getElementById('writing-search-clear');
+  const sort = document.getElementById('writing-sort');
   const status = document.getElementById('writing-search-status');
   const list = document.getElementById('writing-list');
   const noResults = document.querySelector('.search-no-results');
   if (!form || !input || !list || !status || !noResults) return;
 
   const articles = Array.from(list.querySelectorAll('.post[data-search]'));
+  const initialOrder = new Map(articles.map((article, index) => [article, index]));
   form.hidden = false;
   const runSearch = () => {
     const query = input.value.trim().toLocaleLowerCase();
-    let visible = 0;
+    const visibleArticles = [];
     articles.forEach((article) => {
       const match = !query || article.dataset.search.toLocaleLowerCase().includes(query);
       article.hidden = !match;
-      if (match) visible += 1;
+      if (match) visibleArticles.push(article);
     });
-    noResults.hidden = visible !== 0;
-    const noun = visible === 1 ? 'story' : 'stories';
-    status.textContent = query ? `${visible} ${noun} found.` : `${visible} ${noun} available.`;
+    const direction = sort && sort.value === 'oldest' ? 1 : -1;
+    visibleArticles.sort((a, b) => {
+      const dateA = Date.parse(a.querySelector('time').dateTime);
+      const dateB = Date.parse(b.querySelector('time').dateTime);
+      return direction * (dateA - dateB) || initialOrder.get(a) - initialOrder.get(b);
+    });
+    visibleArticles.forEach((article) => list.appendChild(article));
+    noResults.hidden = visibleArticles.length !== 0;
+    const noun = visibleArticles.length === 1 ? 'story' : 'stories';
+    status.textContent = query ? `${visibleArticles.length} ${noun} found.` : `${visibleArticles.length} ${noun} available.`;
   };
   input.addEventListener('input', runSearch);
+  if (sort) sort.addEventListener('change', runSearch);
   clear.addEventListener('click', () => {
     input.value = '';
     runSearch();

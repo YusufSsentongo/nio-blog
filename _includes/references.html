@@ -1,0 +1,16 @@
+{% if page.references and page.references.size > 0 %}
+<section class="references" aria-labelledby="references-heading">
+  <h2 id="references-heading">References</h2>
+  <ol>
+    {% for reference in page.references %}
+      {% if reference.text and reference.text != empty %}
+        <li>
+          {% assign reference_protocol = reference.url | slice: 0, 7 %}
+          {% assign reference_protocol_secure = reference.url | slice: 0, 8 %}
+          {% if reference.url %}{% if reference_protocol == 'http://' or reference_protocol_secure == 'https://' %}<a href="{{ reference.url | escape }}" rel="noopener noreferrer">{{ reference.text | escape }}</a>{% else %}{{ reference.text | escape }}{% endif %}{% else %}{{ reference.text | escape }}{% endif %}
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ol>
+</section>
+{% endif %}
