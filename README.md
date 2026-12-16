@@ -84,10 +84,6 @@ The text is displayed as escaped plain text, not interpreted as Markdown. Only `
 
 **Important:** these posts are ordinary Jekyll pages, not scheduled `_posts`. A future-dated page can still be opened directly at its permalink even if listing sections omit it until its date; setting a future date does not make it private or schedule publication.
 
-### Unpublished samples
-
-`posts/_drafts/` is a holding place for unpublished sample articles; Jekyll excludes this directory from the public site. A draft stored there cannot be published simply by setting `published: true`. To publish one, move it to `posts/<slug>/article.md`, move or add its post-specific images under `posts/<slug>/images/`, and complete the article's required publishing metadata and checklist first.
-
 ## Make it yours
 
 - Edit `_config.yml` to change the title, tagline, description, name and owner details in the fixed header. YAML text containing `:` should be surrounded by quotes.
