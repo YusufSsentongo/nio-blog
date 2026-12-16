@@ -90,6 +90,10 @@ The topic names appear on the site, not the abbreviations. Use an existing uniqu
 
 Change `email` in `_config.yml` to update the address used by the contact page and comment form. A comment opens the visitor's email application as a draft; the visitor must send it. Comments arrive privately by email and do not appear publicly on the blog. No comment data is stored on the site.
 
+## Reading settings
+
+Readers can choose Small, Normal, Large or Extra large article text. Normal matches the header navigation size at each screen width; the other choices are smaller or larger. Theme and text-size preferences are stored on the reader’s device, and Reset settings restores the defaults.
+
 ## PDF and ZIP downloads
 
 For a post in `posts/my-post/article.md`, create a folder named `file` inside `posts/my-post/` and add either or both files with these exact lowercase names:
