@@ -10,6 +10,8 @@ series_order: 2
 date: 2026-12-16 10:00:00 +0300
 permalink: /writing/2026/12/16/intermediate-mathematics-for-game-development/
 thumbnail: /posts/intermediate-mathematics-for-game-development/images/Cartesian-coordinate-system.svg
+social_image: /posts/intermediate-mathematics-for-game-development/images/social-preview.jpg
+social_image_alt: "A Cartesian coordinate plane"
 ---
 
 With basic vectors in hand, compare directions, transform objects and detect contact—the math behind aiming, animation and game physics. Consistent conventions make these tools dependable.
