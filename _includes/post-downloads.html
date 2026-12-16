@@ -9,7 +9,9 @@
     {% if pdf_file %}
       <a class="download-link" href="{{ pdf_path | relative_url }}" download="{{ page.title | append: '.pdf' | escape }}">Download PDF</a>
     {% else %}
-      <span class="download-unavailable">PDF <span>Not available</span></span>
+      <button type="button" class="download-link print-fallback" hidden>Print / save as PDF</button>
+      <noscript><span class="download-unavailable">Use your browser’s Print option to print or save as PDF.</span></noscript>
+      <script src="{{ '/assets/js/post-print.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>
     {% endif %}
     {% if zip_file %}
       <a class="download-link" href="{{ zip_path | relative_url }}" download="{{ page.title | append: '.zip' | escape }}">Download ZIP</a>
