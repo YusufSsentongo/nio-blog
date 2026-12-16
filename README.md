@@ -103,3 +103,7 @@ Commit the actual PDF and ZIP to the repository. The post's Downloads section au
 ## RSS feed
 
 The RSS feed is at `/feed.xml` under the site’s base URL. Readers can subscribe in a feed reader using the footer link. GitHub Pages regenerates it when the site builds, including dated `is_post: true` pages that are not in the future. Each item uses the post’s description and links to the full article. A future-dated post needs a rebuild after its date to appear in the feed; the date alone does not trigger a build. Set `url` in `_config.yml` to the site’s origin and `baseurl` to the project path so feed links are absolute.
+
+## Link previews
+
+The site adds social preview metadata automatically. It uses each post's title and description. For a preview image, add `social_image: /assets/images/my-preview.jpg` and `social_image_alt: "A short description of the image"` to the post's front matter, and commit the image to that path. Use a locally stored JPEG or PNG, ideally 1200 × 630 pixels. A locally stored JPEG or PNG `thumbnail` is used when `social_image` is not set. SVG, missing or unsupported images fall back to the NIO image, so the thumbnail is never a broken preview. Sharing apps decide how to display previews and may cache older ones.
