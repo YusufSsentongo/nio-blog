@@ -9,3 +9,8 @@
 .topic-dropdown-list .topic-link{display:block;padding:10px 14px;border:0;border-bottom:1px solid var(--line)}
 .topic-dropdown-list .topic-link:last-child{border-bottom:0}
 .topic-dropdown-list .topic-link:hover{background:var(--paper)}
+
+/* Keep the two discovery links together beneath the topic selector. */
+.discovery-links{margin-top:24px;flex-wrap:nowrap}
+.discovery-links .topic-link{white-space:nowrap}
+@media(max-width:420px){.discovery-links{gap:6px}.discovery-links .topic-link{padding-inline:4px;font-size:clamp(10px,3.75vw,12px)}.discovery-links .topic-link span{display:none}}
