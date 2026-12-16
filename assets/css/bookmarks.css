@@ -1,0 +1,17 @@
+.bookmark-actions[hidden], .saved-articles[hidden], .saved-item[hidden], .saved-empty[hidden], .saved-note[hidden] { display:none; }
+.bookmark-actions { display:flex; flex-wrap:wrap; align-items:center; gap:6px 16px; margin:16px 0 0; }
+.bookmark-toggle { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:6px 10px; border:1px solid var(--line); background:transparent; color:var(--ink); cursor:pointer; font:500 13px/1.4 var(--font-body); }
+.bookmark-toggle svg { width:16px; height:16px; }
+.bookmark-toggle[aria-pressed="true"] svg { fill:currentColor; }
+.bookmark-toggle:hover { border-color:var(--ink); }
+.saved-link, .saved-remove { font-size:13px; text-underline-offset:3px; }
+.bookmark-status, .saved-status, .saved-note, .saved-empty { color:var(--muted); font:400 13px/1.5 var(--font-body); }
+.saved-articles { margin-top:44px; scroll-margin-top:150px; }
+.saved-articles .sectionhead { margin-bottom:0; }
+.saved-note, .saved-empty { margin:10px 0; }
+.saved-list { list-style:none; margin:0; padding:0; }
+.saved-item { display:flex; align-items:center; justify-content:space-between; gap:16px; border-bottom:1px solid var(--line); padding:5px 0; }
+.saved-item > a { padding:10px 0; text-underline-offset:3px; }
+.saved-remove { min-height:44px; padding:8px; border:0; background:transparent; color:var(--ink); cursor:pointer; text-decoration:underline; }
+.saved-status:empty { display:none; }
+.bookmark-toggle:focus-visible, .saved-remove:focus-visible, .saved-link:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
