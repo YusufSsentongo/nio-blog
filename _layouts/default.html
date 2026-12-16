@@ -20,6 +20,8 @@
   {% if page.layout == 'post' %}
   <link rel="stylesheet" href="{{ '/assets/css/reading-progress.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
   <link rel="stylesheet" href="{{ '/assets/css/post-contents.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
+  <link rel="stylesheet" href="{{ '/assets/css/continue-reading.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
+  <script src="{{ '/assets/js/continue-reading.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>
   <script src="{{ '/assets/js/post-contents.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>
   <script src="{{ '/assets/js/reading-progress.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>
   {% endif %}
