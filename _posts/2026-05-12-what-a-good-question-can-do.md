@@ -4,7 +4,6 @@ published: false
 title: "What a good question can do"
 category: "On curiosity"
 description: "Why curiosity is often a better place to start than certainty."
-read_time: 3
 ---
 
 *Sample post. Replace or delete this file when you add your own writing.*

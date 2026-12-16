@@ -4,7 +4,6 @@ published: false
 title: "The beauty of taking your time"
 category: "On thinking"
 description: "On making room for curiosity, noticing the details, and letting good ideas unfold at their own pace."
-read_time: 5
 ---
 
 *Sample post. Replace or delete this file when you add your own writing.*
