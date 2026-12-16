@@ -9,6 +9,10 @@ layout: default
   <div class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time> · {{ site.author | escape }}</div>
   {% assign topics_page = site.pages | where: 'path', 'topics.md' | first %}
   {% if page.topics %}<nav class="post-topics" aria-label="Post topics">{% for topic in topics_page.topics %}{% if page.topics contains topic.abbreviation %}<a href="{{ '/topics/' | relative_url }}#topic-{{ topic.name | slugify | escape }}">{{ topic.name | escape }}</a>{% endif %}{% endfor %}</nav>{% endif %}
+  <nav class="post-contents" aria-labelledby="post-contents-title" hidden>
+    <h2 id="post-contents-title">Contents</h2>
+    <ul></ul>
+  </nav>
   <div class="prose">{{ content }}</div>
   {% include post-downloads.html %}
   {% assign related_pages = site.pages | where: 'is_post', true | sort: 'date' | reverse %}
