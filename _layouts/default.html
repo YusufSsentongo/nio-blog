@@ -7,11 +7,13 @@
   <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }} — {{ site.tagline | escape }}</title>
   <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | normalize_whitespace | escape }}">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <div class="wrap">
     {% include header.html %}
-    <main id="main-content">{{ content }}</main>
+    <main id="main-content" tabindex="-1">{{ content }}</main>
     {% include footer.html %}
   </div>
 </body>
