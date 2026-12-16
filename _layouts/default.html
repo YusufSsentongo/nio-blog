@@ -12,8 +12,40 @@
       document.documentElement.dataset.textSize = ["small", "normal", "large"].includes(size) ? size : "normal";
     } catch (e) {}
   </script>
+  {% assign preview_title = page.title | default: site.title | strip_html | normalize_whitespace %}
+  {% assign preview_description = page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 200 %}
+  {% assign preview_url = page.url | absolute_url %}
+  {% assign preview_image = site.social_image %}
+  {% assign preview_image_alt = site.social_image_alt %}
+  {% assign saved_preview = site.data.social_previews | where: 'url', page.url | first %}
+  {% assign candidate_image = page.social_image | default: saved_preview.image | default: page.thumbnail %}
+  {% assign candidate_file = site.static_files | where: 'path', candidate_image | first %}
+  {% assign candidate_extension = candidate_image | split: '.' | last | downcase %}
+  {% if candidate_file %}
+    {% if candidate_extension == 'jpg' or candidate_extension == 'jpeg' or candidate_extension == 'png' %}
+      {% assign preview_image = candidate_image %}
+      {% capture default_image_alt %}Illustration for {{ preview_title }}{% endcapture %}
+      {% assign preview_image_alt = page.social_image_alt | default: default_image_alt %}
+      {% if page.social_image == nil and saved_preview.alt %}
+        {% assign preview_image_alt = saved_preview.alt %}
+      {% endif %}
+    {% endif %}
+  {% endif %}
   <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }} — {{ site.tagline | escape }}</title>
-  <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | normalize_whitespace | escape }}">
+  <meta name="description" content="{{ preview_description | escape }}">
+  <link rel="canonical" href="{{ preview_url | escape }}">
+  <meta property="og:type" content="{% if page.is_post or page.layout == 'post' %}article{% else %}website{% endif %}">
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:title" content="{{ preview_title | escape }}">
+  <meta property="og:description" content="{{ preview_description | escape }}">
+  <meta property="og:url" content="{{ preview_url | escape }}">
+  <meta property="og:image" content="{{ preview_image | absolute_url | escape }}">
+  <meta property="og:image:alt" content="{{ preview_image_alt | escape }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ preview_title | escape }}">
+  <meta name="twitter:description" content="{{ preview_description | escape }}">
+  <meta name="twitter:image" content="{{ preview_image | absolute_url | escape }}">
+  <meta name="twitter:image:alt" content="{{ preview_image_alt | escape }}">
   <link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }} RSS feed" href="{{ '/feed.xml' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
   <link rel="stylesheet" href="{{ '/assets/css/reading-settings.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
