@@ -4,7 +4,7 @@ A minimalist Jekyll blog for GitHub Pages. The site works with GitHub Pages' bui
 
 ## Publish your blog
 
-1. Unzip the download. Upload the **contents** of the `NIO-blog` folder, not the ZIP and not the folder itself, to the root of a new GitHub repository. The root should show `_config.yml`, `index.html`, `_posts`, `_layouts`, `_includes`, and `assets` side by side. Keep the folder names and file names exactly as they are.
+1. Unzip the download. Upload the **contents** of the `NIO-blog` folder, not the ZIP and not the folder itself, to the root of a new GitHub repository. The root should show `_config.yml`, `index.html`, `posts`, `_posts`, `_layouts`, `_includes`, and `assets` side by side. Keep the folder names and file names exactly as they are.
 2. The simplest address is a user site: name your repository `your-username.github.io`, replacing `your-username` with your GitHub username in lowercase. With GitHub Free, use a public repository. You can also use a project repository with a different name.
 3. Commit the uploaded files to the `main` branch.
 4. In the repository, choose **Settings → Pages → Build and deployment**. Under **Source**, choose **Deploy from a branch**, select `main` and `/(root)`, then save. The branch must already exist.
@@ -14,9 +14,17 @@ For a project repository, edit `_config.yml` before publishing and set `baseurl:
 
 ## Write a post
 
-1. Open `_posts` on GitHub and select **Add file → Create new file** (or upload a Markdown file).
-2. Name it `YYYY-MM-DD-your-title.md`, for example `2026-12-16-my-first-post.md`. The date must be valid. Jekyll normally does not publish future-dated posts.
-3. Start the file with this front matter, including both lines of three dashes:
+Each post lives in its own folder inside `posts/`. Put its Markdown file and an `images/` folder together, for example:
+
+```text
+posts/my-first-post/
+├── article.md
+└── images/
+    └── thumbnail.svg
+```
+
+1. In the repository, create `posts/my-first-post/article.md` and `posts/my-first-post/images/`. Use a lowercase, hyphenated folder name; keep the image files for this article in its own `images/` folder.
+2. Begin `article.md` with front matter like this (use a real date and a unique URL):
 
 ```markdown
 ---
@@ -25,6 +33,11 @@ title: "My first post"
 category: "Notes"
 description: "A short summary of my post."
 read_time: 4
+topics: [maths]
+is_post: true
+date: 2026-12-16 00:00:00 +0300
+permalink: /writing/2026/12/16/my-first-post/
+thumbnail: /posts/my-first-post/images/thumbnail.svg
 ---
 
 Your writing goes here. **Bold** and *italic* work.
@@ -34,9 +47,17 @@ Your writing goes here. **Bold** and *italic* work.
 More of your story.
 ```
 
-4. Commit the file to `main`. GitHub Pages rebuilds your site. The newest post becomes the featured story, and all posts appear under Recent writing.
+Use an existing topic abbreviation from `topics.md`; readers see the full topic name. The `thumbnail` is optional. When you do not have a post-specific thumbnail, you can use the generic `/assets/images/default-post.svg` fallback if that file is present. In the article body, reference local images using Jekyll's `relative_url` filter, for example:
 
-The supplied posts are examples, not Yusuf's published writing. Delete them or replace their contents. The short introduction in `about.md` is editable too.
+```liquid
+![A description of the image]({{ '/posts/my-first-post/images/diagram.svg' | relative_url }})
+```
+
+For diagrams and other work you did not create, check the source's reuse terms first. Credit the creator, link to the source page and license, and note any changes; a short image caption is a good place for this. Keep images small and use local copies rather than hotlinking.
+
+3. Add the image files, then commit the folder to `main`. GitHub Pages rebuilds the site; marked posts appear in the writing and topic listings, and matching-topic related posts can link to each other. The supplied posts are examples, not Yusuf's published writing. The short introduction in `about.md` is editable too.
+
+**Important:** these posts are ordinary Jekyll pages, not scheduled `_posts`. A future-dated page can still be opened directly at its permalink even if listing sections omit it until its date; setting a future date does not make it private or schedule publication.
 
 ## Make it yours
 
