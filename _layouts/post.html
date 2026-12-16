@@ -1,0 +1,10 @@
+---
+layout: default
+---
+<article class="article">
+  <a class="back" href="{{ '/' | relative_url }}#writing">← Back to all writing</a>
+  <span class="tag">{{ page.category | default: 'Writing' | escape }}{% if page.read_time %} · {{ page.read_time | escape }} min read{% endif %}</span>
+  <h1>{{ page.title | escape }}</h1>
+  <div class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time> · {{ site.author | escape }}</div>
+  <div class="prose">{{ content }}</div>
+</article>
