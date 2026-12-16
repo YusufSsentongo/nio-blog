@@ -1,9 +1,14 @@
 /* Reader controls: a compact, fixed panel with device-local preferences. */
 html, html[data-theme="light"] { color-scheme: light; }
 html[data-theme="dark"] { color-scheme: dark; --paper:#171717; --ink:#f2f2f0; --line:#666; --muted:#c4c4c4; --white:#262626; }
-html[data-text-size="small"] .prose { font-size:16px; }
-html[data-text-size="normal"] .prose { font-size:18px; }
-html[data-text-size="large"] .prose { font-size:21px; }
+/* Match Normal to the header navigation at each breakpoint. */
+html { --nav-reading-size:13px; }
+@media(max-width:680px) { html { --nav-reading-size:12px; } }
+@media(max-width:420px) { html { --nav-reading-size:11px; } }
+html[data-text-size="small"] .prose { font-size:calc(var(--nav-reading-size) - 1px); }
+html .prose, html[data-text-size="normal"] .prose { font-size:var(--nav-reading-size); }
+html[data-text-size="large"] .prose { font-size:calc(var(--nav-reading-size) + 4px); }
+html[data-text-size="extra-large"] .prose { font-size:calc(var(--nav-reading-size) + 8px); }
 .reading-settings { position:fixed; right:max(16px, env(safe-area-inset-right)); bottom:max(16px, env(safe-area-inset-bottom)); z-index:100; display:flex; flex-direction:column; align-items:flex-end; gap:10px; font-family:var(--font-body); }
 .settings-toggle { display:flex; align-items:center; justify-content:center; width:48px; height:48px; border:0; border-radius:50%; background:transparent; color:#171717; box-shadow:none; cursor:pointer; font-size:24px; line-height:1; }
 .settings-toggle svg { opacity:0.5; }

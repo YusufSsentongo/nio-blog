@@ -10,7 +10,7 @@
   const save = (key, value) => { try { localStorage.setItem(key, value); } catch (e) {} };
   const remove = (key) => { try { localStorage.removeItem(key); } catch (e) {} };
   theme.value = ['light', 'dark', 'system'].includes(get('nio-theme')) ? get('nio-theme') : 'system';
-  size.value = ['small', 'normal', 'large'].includes(get('nio-text-size')) ? get('nio-text-size') : 'normal';
+  size.value = ['small', 'normal', 'large', 'extra-large'].includes(get('nio-text-size')) ? get('nio-text-size') : 'normal';
   const apply = () => {
     root.dataset.theme = theme.value === 'system' ? (systemTheme.matches ? 'dark' : 'light') : theme.value;
     root.dataset.textSize = size.value;

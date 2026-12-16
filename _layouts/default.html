@@ -9,7 +9,7 @@
       var theme = localStorage.getItem("nio-theme") || "system";
       var size = localStorage.getItem("nio-text-size") || "normal";
       document.documentElement.dataset.theme = theme === "dark" || (theme !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
-      document.documentElement.dataset.textSize = ["small", "normal", "large"].includes(size) ? size : "normal";
+      document.documentElement.dataset.textSize = ["small", "normal", "large", "extra-large"].includes(size) ? size : "normal";
     } catch (e) {}
   </script>
   {% assign preview_title = page.title | default: site.title | strip_html | normalize_whitespace %}
