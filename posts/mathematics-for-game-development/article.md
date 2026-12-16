@@ -6,6 +6,8 @@ topics: [game, maths]
 description: "How coordinates, vectors and simple equations bring virtual worlds to life."
 read_time: 7
 is_post: true
+series: "Game Development Mathematics"
+series_order: 1
 date: 2026-12-16 00:00:00 +0300
 permalink: /writing/2026/12/16/mathematics-for-game-development/
 thumbnail: /posts/mathematics-for-game-development/images/vector-addition.svg

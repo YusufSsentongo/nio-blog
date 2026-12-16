@@ -1,0 +1,33 @@
+{% if page.series and page.series_order %}
+  {% assign series_candidates = site.pages | where: 'is_post', true | where: 'series', page.series | sort: 'series_order' %}
+  {% assign series_now = site.time | date: '%s' | plus: 0 %}
+  {% assign series_count = 0 %}
+  {% assign series_position = 0 %}
+  {% assign series_found = false %}
+  {% assign series_previous = nil %}
+  {% assign series_next = nil %}
+  {% assign series_last = nil %}
+  {% for item in series_candidates %}
+    {% assign item_date = item.date | date: '%s' | plus: 0 %}
+    {% if item.series_order and item.date and item_date <= series_now %}
+      {% assign series_count = series_count | plus: 1 %}
+      {% if item.url == page.url %}
+        {% assign series_position = series_count %}
+        {% assign series_previous = series_last %}
+        {% assign series_found = true %}
+      {% elsif series_found and series_next == nil %}
+        {% assign series_next = item %}
+      {% endif %}
+      {% assign series_last = item %}
+    {% endif %}
+  {% endfor %}
+  {% if series_position > 0 and series_count > 1 %}
+    <nav class="post-series" aria-label="{{ page.series | escape }} series navigation">
+      <div class="post-series-heading"><h2>{{ page.series | escape }}</h2><span>Part {{ series_position }} of {{ series_count }}</span></div>
+      <div class="post-series-links">
+        {% if series_previous %}<a href="{{ series_previous.url | relative_url | escape }}" rel="prev"><span>← Previous</span>{{ series_previous.title | escape }}</a>{% endif %}
+        {% if series_next %}<a href="{{ series_next.url | relative_url | escape }}" rel="next"><span>Next →</span>{{ series_next.title | escape }}</a>{% endif %}
+      </div>
+    </nav>
+  {% endif %}
+{% endif %}

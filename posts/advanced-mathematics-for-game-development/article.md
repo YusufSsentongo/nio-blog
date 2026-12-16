@@ -6,6 +6,8 @@ topics: [maths, game]
 description: "Quaternions, 3D transforms, optimization and stable simulation—made practical for game developers."
 read_time: 6
 is_post: true
+series: "Game Development Mathematics"
+series_order: 3
 date: 2026-12-16 10:00:00 +0300
 permalink: /writing/2026/12/16/advanced-mathematics-for-game-development/
 thumbnail: /posts/advanced-mathematics-for-game-development/images/thumbnail.svg

@@ -1,0 +1,8 @@
+.post-series{border-top:1px solid var(--line);margin-top:64px;padding-top:28px}
+.post-series-heading{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;align-items:baseline}
+.post-series-heading h2{font:600 12px var(--font-display);letter-spacing:.1em;text-transform:uppercase;margin:0}
+.post-series-heading span,.post-series-links span{font:600 12px var(--font-body);color:var(--muted)}
+.post-series-links{display:flex;flex-wrap:wrap;gap:20px 32px;margin-top:20px}
+.post-series-links a{flex:1 1 220px;min-width:0;font:400 18px/1.35 Georgia,serif;text-decoration:none}
+.post-series-links a:hover{text-decoration:underline;text-underline-offset:3px}
+.post-series-links span{display:block;margin-bottom:6px}
