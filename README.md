@@ -107,3 +107,14 @@ The RSS feed is at `/feed.xml` under the site’s base URL. Readers can subscrib
 ## Link previews
 
 The site adds social preview metadata automatically. It uses each post's title and description. For a preview image, add `social_image: /assets/images/my-preview.jpg` and `social_image_alt: "A short description of the image"` to the post's front matter, and commit the image to that path. Use a locally stored JPEG or PNG, ideally 1200 × 630 pixels. A locally stored JPEG or PNG `thumbnail` is used when `social_image` is not set. SVG, missing or unsupported images fall back to the NIO image, so the thumbnail is never a broken preview. Sharing apps decide how to display previews and may cache older ones.
+
+## Article series
+
+To connect published articles, add the same `series` name and a unique numeric `series_order` to each article's front matter. Example:
+
+```yaml
+series: "Game Development Mathematics"
+series_order: 1
+```
+
+The article layout shows previous and next links in order. Future-dated posts are excluded until publication. Posts without series metadata are unchanged.
