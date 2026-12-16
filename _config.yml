@@ -1,9 +1,9 @@
 # Edit these details to make NIO yours.
 title: NIO
-tagline: Notes, Ideas & Observations
+tagline: "Note, Idealize & Observe"
 description: Thoughts on the things worth noticing, learning, and coming back to.
 author: Ssentongo Yusuf
-author_details: Agricultural Engineering · Makerere University
+author_details: Engineering
 # For username.github.io leave this empty. For a project repository,
 # set it to /your-repository-name (without a trailing slash).
 baseurl: "/nio-blog"

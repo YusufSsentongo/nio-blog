@@ -4,8 +4,6 @@ title: About
 permalink: /about/
 ---
 
-Welcome to NIO, a place for notes, ideas, and observations.
+I'm Ssentongo Yusuf. I'm interested in theoretical and computational thermofluids, fluid mechanics, heat transfer, applied physics, and mathematics.
 
-I'm Ssentongo Yusuf, an agricultural engineering student at Makerere University. This is a space to share what I'm learning and thinking about.
-
-*This introduction is a starting point. Edit `about.md` to make it your own.*
+I also enjoy game development, drawing, photography, and reading. NIO is where I explore ideas, ask questions, and share observations across these interests.
