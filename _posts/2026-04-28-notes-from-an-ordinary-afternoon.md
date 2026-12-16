@@ -1,5 +1,6 @@
 ---
 layout: post
+published: false
 title: "Notes from an ordinary afternoon"
 category: "Everyday notes"
 description: "A reminder that small moments are worth paying attention to."

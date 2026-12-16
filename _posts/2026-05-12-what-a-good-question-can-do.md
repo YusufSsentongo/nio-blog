@@ -1,5 +1,6 @@
 ---
 layout: post
+published: false
 title: "What a good question can do"
 category: "On curiosity"
 description: "Why curiosity is often a better place to start than certainty."

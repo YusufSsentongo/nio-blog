@@ -1,5 +1,6 @@
 ---
 layout: post
+published: false
 title: "Learning to see things differently"
 category: "On learning"
 description: "On changing perspectives and staying open to new ideas."
