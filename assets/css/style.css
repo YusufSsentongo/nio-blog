@@ -71,3 +71,7 @@
 /* Optional front-matter references on articles */
 .references{border-top:1px solid var(--line);margin-top:42px;padding-top:22px;color:#444}.references h2{font:600 12px var(--font-display);letter-spacing:.1em;text-transform:uppercase;margin:0 0 12px}.references ol{margin:0;padding-left:22px}.references li{font:14px/1.65 var(--font-body);margin:0 0 8px}.references a{text-decoration-thickness:1px;text-underline-offset:3px}
 .not-found.article{padding-top:84px;min-height:50vh}.not-found h1{max-width:680px}.not-found-message{font-size:15px;color:var(--muted);margin:0 0 18px}.not-found-link{display:inline-block;font-size:13px;font-weight:600;text-underline-offset:4px}
+
+/* Keep homepage topics in one swipeable row. */
+.home-topics .topic-menu{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;padding:4px 3px 8px;scrollbar-width:thin}
+.home-topics .topic-menu .topic-link{flex:0 0 auto;white-space:nowrap}
