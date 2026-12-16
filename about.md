@@ -4,6 +4,10 @@ title: About
 permalink: /about/
 ---
 
-I'm Ssentongo Yusuf. I'm interested in theoretical and computational thermofluids, fluid mechanics, heat transfer, applied physics, and mathematics.
+I’m Ssentongo Yusuf. I enjoy spending time with a question, thinking through it and seeing where it leads.
 
-I also enjoy game development, drawing, photography, and reading. NIO is where I explore ideas, ask questions, and share observations across these interests.
+I’m drawn to mathematics and physics, especially the way they help explain how fluids move and heat is transferred. I’m interested in both the theory behind these things and the ways we can use it to solve engineering problems.
+
+Away from equations, I enjoy drawing, reading and photography, particularly capturing candid moments. I also like exploring ideas through game development.
+
+NIO is where I bring some of those interests together: a place to think, write and share what I’m learning.
