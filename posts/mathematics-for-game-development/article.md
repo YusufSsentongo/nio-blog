@@ -84,8 +84,8 @@ For example, at an angle of 0 degrees, cosine is 1 and sine is 0, so the movemen
 This idea can be used to move a car in the direction it faces, fire a projectile, or rotate an enemy towards the player. Many programming libraries expect angles in radians, so the angle units matter too.
 
 <figure class="post-figure">
-  <img src="{{ '/posts/mathematics-for-game-development/images/Triangle-unit-circle.svg' | relative_url }}" alt="Unit-circle triangle showing an angle and the sine and cosine components">
-  <figcaption class="image-credit">The unit-circle triangle relates an angle to its cosine and sine components. MartinThoma, <a href="https://commons.wikimedia.org/wiki/File:Triangle-unit-circle.svg">Wikimedia Commons</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</figcaption>
+  <img src="{{ '/posts/mathematics-for-game-development/images/unit-circle.svg' | relative_url }}" alt="Unit-circle triangle showing an angle and the sine and cosine components">
+  <figcaption class="image-credit">The unit-circle triangle relates an angle to its cosine and sine components. Stephan Kulla, <a href="https://commons.wikimedia.org/wiki/File:Sinus_und_Kosinus_am_Einheitskreis_1.svg">Wikimedia Commons</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</figcaption>
 </figure>
 
 ## Collision detection: knowing when objects meet
