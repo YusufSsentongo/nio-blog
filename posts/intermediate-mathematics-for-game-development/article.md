@@ -6,6 +6,8 @@ topics: [maths, game]
 description: "Use dot and cross products, affine matrices, interpolation and collision tests to build reliable game behaviour."
 read_time: 7
 is_post: true
+series: "Game Development Mathematics"
+series_order: 2
 date: 2026-12-16 10:00:00 +0300
 permalink: /writing/2026/12/16/intermediate-mathematics-for-game-development/
 thumbnail: /posts/intermediate-mathematics-for-game-development/images/Cartesian-coordinate-system.svg
