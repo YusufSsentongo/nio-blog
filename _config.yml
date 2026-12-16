@@ -9,6 +9,7 @@ author_details: Engineering
 # For username.github.io leave this empty. For a project repository,
 # set it to /your-repository-name (without a trailing slash).
 baseurl: "/nio-blog"
+url: "https://yusufssentongo.github.io"
 permalink: /writing/:year/:month/:day/:title/
 markdown: kramdown
 exclude:

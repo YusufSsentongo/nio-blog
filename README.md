@@ -99,3 +99,7 @@ posts/my-post/file/zip.zip
 ```
 
 Commit the actual PDF and ZIP to the repository. The post's Downloads section automatically enables each file independently after the site rebuilds. Files that are absent are marked unavailable. The browser is asked to save each download using the post title and its corresponding extension.
+
+## RSS feed
+
+The RSS feed is at `/feed.xml` under the site’s base URL. Readers can subscribe in a feed reader using the footer link. GitHub Pages regenerates it when the site builds, including dated `is_post: true` pages that are not in the future. Each item uses the post’s description and links to the full article. A future-dated post needs a rebuild after its date to appear in the feed; the date alone does not trigger a build. Set `url` in `_config.yml` to the site’s origin and `baseurl` to the project path so feed links are absolute.
