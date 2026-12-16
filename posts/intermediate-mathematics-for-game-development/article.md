@@ -4,7 +4,6 @@ title: "Intermediate Mathematics for Game Development"
 category: "Mathematics"
 topics: [maths, game]
 description: "Use dot and cross products, affine matrices, interpolation and collision tests to build reliable game behaviour."
-read_time: 7
 is_post: true
 series: "Game Development Mathematics"
 series_order: 2
