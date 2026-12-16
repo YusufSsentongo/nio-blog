@@ -14,6 +14,8 @@ social_image: "/assets/images/social-nio.jpg"
 social_image_alt: "NIO — Note, Idealize & Observe"
 permalink: /writing/:year/:month/:day/:title/
 markdown: kramdown
+kramdown:
+  math_engine: mathjax
 exclude:
   - README.md
   - Gemfile
