@@ -10,6 +10,8 @@ series_order: 3
 date: 2026-12-16 10:00:00 +0300
 permalink: /writing/2026/12/16/advanced-mathematics-for-game-development/
 thumbnail: /posts/advanced-mathematics-for-game-development/images/thumbnail.svg
+social_image: /posts/advanced-mathematics-for-game-development/images/social-preview.jpg
+social_image_alt: "A wireframe cube, rotation arc and plotted curve"
 ---
 
 Advanced game mathematics is about choosing representations that behave predictably.
