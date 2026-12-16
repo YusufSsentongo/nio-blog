@@ -6,5 +6,8 @@ layout: default
   <span class="tag">{{ page.category | default: 'Writing' | escape }}{% if page.read_time %} · {{ page.read_time | escape }} min read{% endif %}</span>
   <h1>{{ page.title | escape }}</h1>
   <div class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time> · {{ site.author | escape }}</div>
+  {% assign topics_page = site.pages | where: 'path', 'topics.md' | first %}
+  {% if page.topics %}<nav class="post-topics" aria-label="Post topics">{% for topic in topics_page.topics %}{% if page.topics contains topic.abbreviation %}<a href="{{ '/topics/' | relative_url }}#topic-{{ topic.name | slugify | escape }}">{{ topic.name | escape }}</a>{% endif %}{% endfor %}</nav>{% endif %}
   <div class="prose">{{ content }}</div>
+  {% include comments.html %}
 </article>

@@ -46,3 +46,24 @@ The supplied posts are examples, not Yusuf's published writing. Delete them or r
 - Edit `assets/css/style.css` to change the design.
 
 Official guides: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site and https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/adding-content-to-your-github-pages-site-using-jekyll
+
+## Topics
+
+Edit `topics.md` to add or change topics. Under `topics:` add a name for readers and a unique lowercase abbreviation for use in your post files:
+
+```yaml
+  - name: Fluid Mechanics
+    abbreviation: fluids
+```
+
+In the front matter of a post, add one or more abbreviations:
+
+```yaml
+topics: [fluids, maths]
+```
+
+The topic names appear on the site, not the abbreviations. Use an existing unique name and abbreviation for each topic; changing an abbreviation requires updating posts that use it. Posts can have more than one topic. An abbreviation is not a secret: the repository source is public. Topic filtering works without JavaScript.
+
+## Contact and comments
+
+Change `email` in `_config.yml` to update the address used by the contact page and comment form. A comment opens the visitor's email application as a draft; the visitor must send it. Comments arrive privately by email and do not appear publicly on the blog. No comment data is stored on the site.
