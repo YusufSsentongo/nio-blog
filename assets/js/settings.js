@@ -1,0 +1,36 @@
+(() => {
+  const root = document.documentElement;
+  const widget = document.getElementById('reading-settings');
+  const panel = document.getElementById('settings-panel');
+  const toggle = widget.querySelector('.settings-toggle');
+  const theme = document.getElementById('settings-theme');
+  const size = document.getElementById('settings-size');
+  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+  const get = (key) => { try { return localStorage.getItem(key); } catch (e) { return null; } };
+  const save = (key, value) => { try { localStorage.setItem(key, value); } catch (e) {} };
+  const remove = (key) => { try { localStorage.removeItem(key); } catch (e) {} };
+  theme.value = ['light', 'dark', 'system'].includes(get('nio-theme')) ? get('nio-theme') : 'system';
+  size.value = ['small', 'normal', 'large'].includes(get('nio-text-size')) ? get('nio-text-size') : 'normal';
+  const apply = () => {
+    root.dataset.theme = theme.value === 'system' ? (systemTheme.matches ? 'dark' : 'light') : theme.value;
+    root.dataset.textSize = size.value;
+  };
+  const close = () => { panel.hidden = true; toggle.setAttribute('aria-expanded', 'false'); };
+  toggle.addEventListener('click', () => {
+    panel.hidden = !panel.hidden;
+    toggle.setAttribute('aria-expanded', String(!panel.hidden));
+  });
+  theme.addEventListener('change', () => { save('nio-theme', theme.value); apply(); });
+  size.addEventListener('change', () => { save('nio-text-size', size.value); apply(); });
+  widget.querySelector('.settings-reset').addEventListener('click', () => {
+    remove('nio-theme'); remove('nio-text-size');
+    theme.value = 'system'; size.value = 'normal'; apply();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !panel.hidden) { close(); toggle.focus(); }
+  });
+  document.addEventListener('click', (event) => { if (!widget.contains(event.target)) close(); });
+  if (systemTheme.addEventListener) systemTheme.addEventListener('change', () => { if (theme.value === 'system') apply(); });
+  else if (systemTheme.addListener) systemTheme.addListener(() => { if (theme.value === 'system') apply(); });
+  apply(); widget.hidden = false;
+})();
