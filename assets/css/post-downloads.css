@@ -1,0 +1,7 @@
+.post-downloads{border-top:1px solid var(--line);margin-top:64px;padding-top:28px}
+.post-downloads h2{font:600 12px var(--font-display);letter-spacing:.1em;text-transform:uppercase;margin:0 0 18px}
+.download-list{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.download-link,.download-unavailable{display:inline-flex;align-items:center;gap:8px;min-height:44px;border:1px solid var(--line);padding:10px 14px;font:13px/1.4 var(--font-body)}
+.download-link{color:inherit;text-decoration:none}.download-link:hover{border-color:currentColor;text-decoration:underline}
+.download-unavailable{color:#555}.download-unavailable span{font-size:12px}
+html[data-theme="dark"] .download-unavailable{color:#c6c6c6}

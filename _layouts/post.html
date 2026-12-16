@@ -9,6 +9,7 @@ layout: default
   {% assign topics_page = site.pages | where: 'path', 'topics.md' | first %}
   {% if page.topics %}<nav class="post-topics" aria-label="Post topics">{% for topic in topics_page.topics %}{% if page.topics contains topic.abbreviation %}<a href="{{ '/topics/' | relative_url }}#topic-{{ topic.name | slugify | escape }}">{{ topic.name | escape }}</a>{% endif %}{% endfor %}</nav>{% endif %}
   <div class="prose">{{ content }}</div>
+  {% include post-downloads.html %}
   {% assign related_pages = site.pages | where: 'is_post', true | sort: 'date' | reverse %}
   {% assign related_count = 0 %}
   {% assign related_markup = '' %}
