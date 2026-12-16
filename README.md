@@ -56,6 +56,25 @@ Use an existing topic abbreviation from `topics.md`; readers see the full topic 
 
 For diagrams and other work you did not create, check the source's reuse terms first. Credit the creator, link to the source page and license, and note any changes; a short image caption is a good place for this. Keep images small and use local copies rather than hotlinking.
 
+References are optional. Add them to the article's YAML front matter when you want a consistent References section after the body; each entry needs a plain-text `text` field and may have an `url`:
+
+```yaml
+references:
+  - text: "Author, Title, publisher (year)."
+    url: "https://example.org/source"
+  - text: "Author, Title, publisher (year)."
+```
+
+The text is displayed as escaped plain text, not interpreted as Markdown. Only `http://` and `https://` URLs become links. NIO does not fetch sources or invent citations: verify each reference and URL yourself. Omit `references` entirely when there are none.
+
+### Before publishing
+
+- [ ] Give the post a non-empty, accurate `title` and a unique permalink.
+- [ ] Add at least one valid topic abbreviation from `topics.md` in `topics`.
+- [ ] Describe each meaningful image with non-empty alt text (`![A concise description](...)` or an HTML `alt` attribute). Use `alt=""` only for a genuinely decorative HTML image.
+- [ ] If using `references`, check the citation details and URL; do not add sources you have not verified.
+- [ ] Optionally run `python3 _scripts/check-posts.py` from the repository root. It checks title, topics and image descriptions in `posts/*/article.md`; it does not check factual accuracy, links or the remote GitHub Pages build.
+
 3. Add the image files, then commit the folder to `main`. GitHub Pages rebuilds the site; marked posts appear in the writing and topic listings, and matching-topic related posts can link to each other. The supplied posts are examples, not Yusuf's published writing. The short introduction in `about.md` is editable too.
 
 **Important:** these posts are ordinary Jekyll pages, not scheduled `_posts`. A future-dated page can still be opened directly at its permalink even if listing sections omit it until its date; setting a future date does not make it private or schedule publication.
