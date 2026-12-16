@@ -88,6 +88,24 @@ The text is displayed as escaped plain text, not interpreted as Markdown. Only `
 
 Official guides: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site and https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/adding-content-to-your-github-pages-site-using-jekyll
 
+## Equations
+
+NIO renders LaTeX-style equations in articles using MathJax. In Markdown, use two dollar signs for both inline and display mathematics. Inline equations sit within a sentence:
+
+```markdown
+The pressure is $$p = \rho R T$$ for an ideal gas.
+```
+
+For a displayed equation, put the delimiters on lines of their own, with blank lines before and after the block:
+
+```markdown
+$$
+\dot{Q} = \frac{k A (T_1 - T_2)}{L}
+$$
+```
+
+Do not put equation syntax inside backticks: that displays it as code instead. Normal `$` currency is not treated as math. Long displayed equations can be scrolled horizontally on narrow screens. MathJax loads from jsDelivr; the reader needs JavaScript and a connection to that service to see typeset equations. If it cannot load, the raw equation notation remains visible. Check equations in the published article and in print/PDF before sharing.
+
 ## Topics
 
 Edit `topics.md` to add or change topics. Under `topics:` add a name for readers and a unique lowercase abbreviation for use in your post files:

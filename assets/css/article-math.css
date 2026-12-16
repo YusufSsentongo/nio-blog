@@ -1,0 +1,6 @@
+/* Keep wide display equations within the article on small screens. */
+.prose mjx-container[display="true"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
