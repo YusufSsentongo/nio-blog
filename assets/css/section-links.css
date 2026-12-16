@@ -1,5 +1,5 @@
 .prose h2 .section-link { display:inline-flex; width:36px; height:36px; margin-inline-start:4px; align-items:center; justify-content:center; vertical-align:middle; color:var(--muted); font:400 18px/1 var(--font-body); text-decoration:none; opacity:.75; }
-.prose h2 .section-link::before { content:'#'; }
+.prose h2 .section-link svg { display:block; width:16px; height:16px; }
 .prose h2 .section-link:hover, .prose h2 .section-link:focus-visible { color:var(--ink); opacity:1; }
 .prose h2 .section-link:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
 .prose h2 .section-link-status { margin-inline-start:4px; color:var(--muted); font:400 12px/1.4 var(--font-body); }
