@@ -20,7 +20,8 @@ Each post lives in its own folder inside `posts/`. Put its Markdown file and an 
 posts/my-first-post/
 ├── article.md
 └── images/
-    └── thumbnail.svg
+    ├── thumbnail.svg
+    └── social-preview.jpg
 ```
 
 1. In the repository, create `posts/my-first-post/article.md` and `posts/my-first-post/images/`. Use a lowercase, hyphenated folder name; keep the image files for this article in its own `images/` folder.
@@ -37,6 +38,8 @@ is_post: true
 date: 2026-12-16 00:00:00 +0300
 permalink: /writing/2026/12/16/my-first-post/
 thumbnail: /posts/my-first-post/images/thumbnail.svg
+social_image: /posts/my-first-post/images/social-preview.jpg
+social_image_alt: "A concise description of the social preview image"
 ---
 
 Your writing goes here. **Bold** and *italic* work.
@@ -53,6 +56,8 @@ Use an existing topic abbreviation from `topics.md`; readers see the full topic 
 ```liquid
 ![A description of the image]({{ '/posts/my-first-post/images/diagram.svg' | relative_url }})
 ```
+
+Keep each post's social preview image in that post's `images/` folder (for example, `posts/my-first-post/images/social-preview.jpg`) and set `social_image` to its site path plus a meaningful `social_image_alt` in the article front matter. This keeps the article's share-card asset and metadata together.
 
 For diagrams and other work you did not create, check the source's reuse terms first. Credit the creator, link to the source page and license, and note any changes; a short image caption is a good place for this. Keep images small and use local copies rather than hotlinking.
 
@@ -78,6 +83,10 @@ The text is displayed as escaped plain text, not interpreted as Markdown. Only `
 3. Add the image files, then commit the folder to `main`. GitHub Pages rebuilds the site; marked posts appear in the writing and topic listings, and matching-topic related posts can link to each other. The supplied posts are examples, not Yusuf's published writing. The short introduction in `about.md` is editable too.
 
 **Important:** these posts are ordinary Jekyll pages, not scheduled `_posts`. A future-dated page can still be opened directly at its permalink even if listing sections omit it until its date; setting a future date does not make it private or schedule publication.
+
+### Unpublished samples
+
+`posts/_drafts/` is a holding place for unpublished sample articles; Jekyll excludes this directory from the public site. A draft stored there cannot be published simply by setting `published: true`. To publish one, move it to `posts/<slug>/article.md`, move or add its post-specific images under `posts/<slug>/images/`, and complete the article's required publishing metadata and checklist first.
 
 ## Make it yours
 
