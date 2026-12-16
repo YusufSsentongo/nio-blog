@@ -1,0 +1,15 @@
+# Edit these details to make NIO yours.
+title: NIO
+tagline: Notes, Ideas & Observations
+description: Thoughts on the things worth noticing, learning, and coming back to.
+author: Ssentongo Yusuf
+author_details: Agricultural Engineering · Makerere University
+# For username.github.io leave this empty. For a project repository,
+# set it to /your-repository-name (without a trailing slash).
+baseurl: "/nio-blog"
+permalink: /writing/:year/:month/:day/:title/
+markdown: kramdown
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
