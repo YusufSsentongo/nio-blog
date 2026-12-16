@@ -2,6 +2,7 @@
 layout: post
 title: "Mathematics for Game Development"
 category: "Mathematics"
+topics: [game, maths]
 description: "How coordinates, vectors and simple equations bring virtual worlds to life."
 read_time: 7
 ---
