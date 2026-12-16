@@ -7,6 +7,11 @@ layout: default
   <span class="tag">{{ page.category | default: 'Writing' | escape }}{% if page.read_time %} · {{ page.read_time | escape }} min read{% endif %}</span>
   <h1>{{ page.title | escape }}</h1>
   <div class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time> · {{ site.author | escape }}</div>
+  <div class="bookmark-actions" hidden>
+    <button type="button" class="bookmark-toggle" data-bookmark-path="{{ page.url | relative_url | escape }}" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3.5A1.5 1.5 0 0 1 7.5 2h9A1.5 1.5 0 0 1 18 3.5V22l-6-4-6 4z"></path></svg><span>Save article</span></button>
+    <a class="saved-link" href="{{ '/' | relative_url }}#saved">Saved articles</a>
+    <span class="bookmark-status" role="status" aria-live="polite"></span>
+  </div>
   {% assign topics_page = site.pages | where: 'path', 'topics.md' | first %}
   {% if page.topics %}<nav class="post-topics" aria-label="Post topics">{% for topic in topics_page.topics %}{% if page.topics contains topic.abbreviation %}<a href="{{ '/topics/' | relative_url }}#topic-{{ topic.name | slugify | escape }}">{{ topic.name | escape }}</a>{% endif %}{% endfor %}</nav>{% endif %}
   <button type="button" class="continue-reading" hidden>Continue reading</button>

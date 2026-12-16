@@ -34,6 +34,20 @@ layout: default
   </nav>
 </section>
 {% endif %}
+<section id="saved" class="saved-articles" aria-labelledby="saved-heading" hidden>
+  <div class="sectionhead listhead"><h2 id="saved-heading" tabindex="-1">Saved articles</h2><span class="saved-count"></span></div>
+  <p class="saved-note">Saved on this device only.</p>
+  <p class="saved-empty">No saved articles yet.</p>
+  <ul class="saved-list">
+    {% for post in all_posts %}
+      {% assign post_epoch = post.date | date: '%s' | plus: 0 %}
+      {% if post_epoch <= now_epoch %}
+      <li class="saved-item" data-saved-path="{{ post.url | relative_url | escape }}" hidden><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a><button type="button" class="saved-remove" data-bookmark-path="{{ post.url | relative_url | escape }}" aria-label="Remove {{ post.title | escape }} from saved articles">Remove</button></li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+  <p class="saved-status" role="status" aria-live="polite"></p>
+</section>
 <section id="writing" aria-labelledby="writing-heading">
   <div class="sectionhead listhead"><h2 id="writing-heading">Recent writing</h2><span>{{ post_count }} {% if post_count == 1 %}story{% else %}stories{% endif %}</span></div>
   {% if post_count > 0 %}
