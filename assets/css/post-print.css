@@ -4,7 +4,7 @@
   body.article-page { background:#fff !important; color:#111 !important; }
   .article-page .header, .article-page .footer, .article-page .skip-link,
   .article-page .reading-settings, .article-page .reading-progress, .article-page .back,
-  .article-page .bookmark-actions, .article-page .post-topics, .article-page .continue-reading,
+  .article-page .bookmark-actions, .article-page .share-actions, .article-page .post-topics, .article-page .continue-reading,
   .article-page .post-contents, .article-page .post-downloads, .article-page .post-series,
   .article-page .related-posts, .article-page .comments,
   .article-page .section-link, .article-page .section-link-status { display:none !important; }
