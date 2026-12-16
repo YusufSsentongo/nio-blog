@@ -94,6 +94,10 @@ Change `email` in `_config.yml` to update the address used by the contact page a
 
 Readers can choose Small, Normal, Large or Extra large article text. Normal matches the header navigation size at each screen width; the other choices are smaller or larger. Theme and text-size preferences are stored on the reader’s device, and Reset settings restores the defaults.
 
+## Sharing articles
+
+The Share article button opens the device's share menu when supported. Otherwise, it copies the article's canonical link. If copying is blocked, the link is shown for manual copying. Sharing requires JavaScript.
+
 ## PDF and ZIP downloads
 
 For a post in `posts/my-post/article.md`, create a folder named `file` inside `posts/my-post/` and add either or both files with these exact lowercase names:
