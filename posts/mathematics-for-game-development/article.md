@@ -10,6 +10,8 @@ series_order: 1
 date: 2026-12-16 00:00:00 +0300
 permalink: /writing/2026/12/16/mathematics-for-game-development/
 thumbnail: /posts/mathematics-for-game-development/images/vector-addition.svg
+social_image: /posts/mathematics-for-game-development/images/social-preview.jpg
+social_image_alt: "Two vectors and their resultant"
 ---
 
 
