@@ -20,7 +20,7 @@ layout: default
 {% if featured %}
 <div class="sectionhead"><h2>Featured story</h2><span>Latest post</span></div>
 <article class="featured">
-  <div class="feature-text"><div class="tag">{{ featured.category | default: 'Writing' | escape }}{% if featured.read_time %} &nbsp; · &nbsp; {{ featured.read_time | escape }} min read{% endif %}</div><h3>{{ featured.title | escape }}</h3><p>{{ featured.description | default: featured.excerpt | strip_html | truncate: 155 | escape }}</p><a class="read" href="{{ featured.url | relative_url }}">Read the story <span aria-hidden="true">↗</span></a></div>
+  <div class="feature-text"><div class="tag">{{ featured.category | default: 'Writing' | escape }} &nbsp; · &nbsp; {% include reading-time.html article=featured %} min read</div><h3>{{ featured.title | escape }}</h3><p>{{ featured.description | default: featured.excerpt | strip_html | truncate: 155 | escape }}</p><a class="read" href="{{ featured.url | relative_url }}">Read the story <span aria-hidden="true">↗</span></a></div>
   <div class="art"><img src="{% if featured.thumbnail %}{{ featured.thumbnail | relative_url }}{% else %}{{ '/assets/images/default-post.svg' | relative_url }}{% endif %}" alt="" loading="eager"><span class="art-label" aria-hidden="true">Featured story</span></div>
 </article>
 {% endif %}
