@@ -4,7 +4,6 @@ published: false
 title: "Learning to see things differently"
 category: "On learning"
 description: "On changing perspectives and staying open to new ideas."
-read_time: 4
 ---
 
 *Sample post. Replace or delete this file when you add your own writing.*

@@ -4,7 +4,6 @@ title: "Basic Physics for Game Development"
 category: "Physics"
 topics: [physics, game]
 description: "Use forces, gravity, time steps and collision checks to build believable game motion."
-read_time: 6
 is_post: true
 date: 2026-12-16 10:00:00 +0300
 permalink: /writing/2026/12/16/basic-physics-for-game-development/

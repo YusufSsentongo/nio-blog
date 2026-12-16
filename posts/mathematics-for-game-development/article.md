@@ -4,7 +4,6 @@ title: "Mathematics for Game Development"
 category: "Mathematics"
 topics: [game, maths]
 description: "How coordinates, vectors and simple equations bring virtual worlds to life."
-read_time: 7
 is_post: true
 series: "Game Development Mathematics"
 series_order: 1

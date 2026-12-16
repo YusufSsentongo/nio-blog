@@ -1,0 +1,10 @@
+{%- assign manual_text = include.article.read_time | append: '' | strip -%}
+{%- assign manual_minutes = manual_text | plus: 0 | floor -%}
+{%- assign manual_canonical = manual_minutes | append: '' -%}
+{%- if manual_minutes > 0 and manual_text == manual_canonical -%}
+  {{- manual_minutes -}}
+{%- else -%}
+  {%- assign word_count = include.article.content | markdownify | strip_html | number_of_words -%}
+  {%- assign estimated_minutes = word_count | plus: 224 | divided_by: 225 | at_least: 1 -%}
+  {{- estimated_minutes -}}
+{%- endif -%}

@@ -4,7 +4,6 @@ title: "Advanced Mathematics for Game Development"
 category: "Mathematics"
 topics: [maths, game]
 description: "Quaternions, 3D transforms, optimization and stable simulation—made practical for game developers."
-read_time: 6
 is_post: true
 series: "Game Development Mathematics"
 series_order: 3

@@ -4,7 +4,6 @@ published: false
 title: "Notes from an ordinary afternoon"
 category: "Everyday notes"
 description: "A reminder that small moments are worth paying attention to."
-read_time: 3
 ---
 
 *Sample post. Replace or delete this file when you add your own writing.*
