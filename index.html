@@ -34,6 +34,10 @@ layout: default
   </nav>
 </section>
 {% endif %}
+<nav class="topic-menu discovery-links" aria-label="More ways to explore writing">
+  <a class="topic-link" href="{{ '/archive/' | relative_url }}">Browse the archive <span aria-hidden="true">↗</span></a>
+  <a class="topic-link" href="{{ '/series/' | relative_url }}">Explore article series <span aria-hidden="true">↗</span></a>
+</nav>
 <section id="saved" class="saved-articles" aria-labelledby="saved-heading" hidden>
   <div class="sectionhead listhead"><h2 id="saved-heading" tabindex="-1">Saved articles</h2><span class="saved-count"></span></div>
   <p class="saved-note">Saved on this device only.</p>
@@ -53,7 +57,9 @@ layout: default
   {% if post_count > 0 %}
   <div class="writing-search" hidden>
     <label for="writing-search-input">Search stories</label>
-    <div class="search-controls"><input id="writing-search-input" type="search" autocomplete="off" aria-describedby="writing-search-status" placeholder="Title, description or topic"><button id="writing-search-clear" type="button">Clear</button></div>
+    <div class="search-controls"><input id="writing-search-input" type="search" autocomplete="off" aria-describedby="writing-search-status" placeholder="Search full articles"><button id="writing-search-clear" type="button">Clear</button></div>
+    <label class="sort-label" for="writing-sort">Sort stories</label>
+    <select id="writing-sort" aria-label="Sort stories"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select>
     <p id="writing-search-status" class="search-status" aria-live="polite" role="status"></p>
   </div>
   {% endif %}
@@ -65,7 +71,8 @@ layout: default
       {% assign rendered_count = rendered_count | plus: 1 %}
       {% capture search_topics %}{% for topic in topics_page.topics %}{% if post.topics contains topic.abbreviation %} {{ topic.name }}{% endif %}{% endfor %}{% endcapture %}
       {% assign search_description = post.description | default: post.excerpt | strip_html | normalize_whitespace %}
-      <article class="post" data-search="{{ post.title | escape }} {{ search_description | escape }} {{ search_topics | strip | escape }}">
+      {% assign search_full_text = post.content | strip_html | normalize_whitespace %}
+      <article class="post" data-search="{{ post.title | escape }} {{ search_description | escape }} {{ search_topics | strip | escape }} {{ search_full_text | escape }}">
         <div class="date"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%B %-d, %Y' }}</time></div>
         <a class="post-thumb" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{% if post.thumbnail %}{{ post.thumbnail | relative_url }}{% else %}{{ '/assets/images/default-post.svg' | relative_url }}{% endif %}" alt="" loading="lazy"></a>
         <div><h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3><p>{{ post.description | default: post.excerpt | strip_html | truncate: 150 | escape }}</p></div>
