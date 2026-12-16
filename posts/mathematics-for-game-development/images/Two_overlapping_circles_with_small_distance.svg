@@ -9,34 +9,34 @@
 <g fill="none">
 <!-- Arc -->
 <path d="M 2250,4185 A 544 544 0 0 1 2925 4950"
-	stroke="#0000ff" stroke-width="8px"/>
+	stroke="#0000ff" stroke-width="40px"/>
 <!-- Arc -->
 <path d="M 4950,4185 A 1106 1106 0 0 0 4815 4950"
-	stroke="#0000ff" stroke-width="8px"/>
+	stroke="#0000ff" stroke-width="40px"/>
 <!-- Circle -->
 <circle cx="2475" cy="4950" r="2172"
-	stroke="#000000" stroke-width="8px"/>
+	stroke="#000000" stroke-width="40px"/>
 <!-- Circle -->
 <circle cx="6975" cy="4950" r="5555"
-	stroke="#000000" stroke-width="8px"/>
+	stroke="#000000" stroke-width="40px"/>
 <!-- Line -->
 <polyline points=" 450,4950 9315,4950"
-	stroke="#000000" stroke-width="8px"/>
+	stroke="#000000" stroke-width="40px"/>
 <!-- Line -->
 <polyline points=" 2475,1125 2475,7920"
-	stroke="#000000" stroke-width="8px"/>
+	stroke="#000000" stroke-width="40px"/>
 <!-- Line -->
 <polyline points=" 6975,540 6975,9270"
-	stroke="#000000" stroke-width="8px" stroke-dasharray="40 40"/>
+	stroke="#000000" stroke-width="40px" stroke-dasharray="40 40"/>
 <!-- Line -->
 <polyline points=" 2475,4950 540,4050"
-	stroke="#000000" stroke-width="8px"/>
+	stroke="#000000" stroke-width="40px"/>
 <!-- Line -->
 <polyline points=" 6975,4950 11205,1440"
-	stroke="#000000" stroke-width="8px"/>
+	stroke="#000000" stroke-width="40px"/>
 <!-- Line -->
 <polyline points=" 2475,4950 1845,2880 7020,4950 2475,4950"
-	stroke="#0000ff" stroke-width="8px"/>
+	stroke="#0000ff" stroke-width="40px"/>
 <!-- Text -->
 <text xml:space="preserve" x="2295" y="5310" fill="#000000" font-family="Times" font-style="normal" font-weight="normal" font-size="288" text-anchor="start">(0,0)</text>
 <!-- Text -->
