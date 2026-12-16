@@ -10,6 +10,8 @@ author_details: Engineering
 # set it to /your-repository-name (without a trailing slash).
 baseurl: "/nio-blog"
 url: "https://yusufssentongo.github.io"
+social_image: "/assets/images/social-nio.jpg"
+social_image_alt: "NIO — Note, Idealize & Observe"
 permalink: /writing/:year/:month/:day/:title/
 markdown: kramdown
 exclude:
