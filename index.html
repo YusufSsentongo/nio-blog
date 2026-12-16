@@ -1,20 +1,65 @@
 ---
 layout: default
 ---
+{% assign topics_page = site.pages | where: 'url', '/topics/' | first %}
+{% assign all_posts = site.pages | where: 'is_post', true | sort: 'date' | reverse %}
+{% assign now_epoch = site.time | date: '%s' | plus: 0 %}
+{% assign featured = nil %}
+{% assign post_count = 0 %}
+{% for post in all_posts %}
+  {% assign post_epoch = post.date | date: '%s' | plus: 0 %}
+  {% if post_epoch <= now_epoch %}
+    {% assign post_count = post_count | plus: 1 %}
+    {% if featured == nil %}{% assign featured = post %}{% endif %}
+  {% endif %}
+{% endfor %}
 <section class="hero">
   <div><div class="eyebrow">A personal collection of ideas</div><h1>Room to think.<br>Space to write.</h1><p>{{ site.description | escape }}</p></div>
   <aside class="hero-aside"><strong>A little corner of the web.</strong><br>Written slowly, read whenever.</aside>
 </section>
-{% assign featured = site.posts.first %}
 {% if featured %}
 <div class="sectionhead"><h2>Featured story</h2><span>Latest post</span></div>
 <article class="featured">
-  <div class="feature-text"><div class="tag">{{ featured.category | default: 'Writing' | escape }}{% if featured.read_time %} &nbsp; · &nbsp; {{ featured.read_time | escape }} min read{% endif %}</div><h3>{{ featured.title | escape }}</h3><p>{{ featured.description | default: featured.excerpt | strip_html | truncate: 155 | escape }}</p><a class="read" href="{{ featured.url | relative_url }}">Read the story <span>↗</span></a></div>
-  <div class="art" aria-hidden="true"><svg viewBox="0 0 500 330" preserveAspectRatio="xMidYMid slice"><rect width="500" height="330" fill="#e4e4e1"/><circle cx="250" cy="160" r="112" fill="none" stroke="#a5a5a0" stroke-width=".8"/><circle cx="250" cy="160" r="88" fill="none" stroke="#a5a5a0" stroke-width=".8"/><circle cx="250" cy="160" r="64" fill="none" stroke="#a5a5a0" stroke-width=".8"/><circle cx="250" cy="160" r="40" fill="none" stroke="#a5a5a0" stroke-width=".8"/><circle cx="250" cy="160" r="16" fill="#8c8c88"/><path d="M40 160h420M250 -30v380" stroke="#bdbdb9" stroke-width=".6"/></svg><span class="art-label">Figure 01 / A little perspective</span></div>
+  <div class="feature-text"><div class="tag">{{ featured.category | default: 'Writing' | escape }}{% if featured.read_time %} &nbsp; · &nbsp; {{ featured.read_time | escape }} min read{% endif %}</div><h3>{{ featured.title | escape }}</h3><p>{{ featured.description | default: featured.excerpt | strip_html | truncate: 155 | escape }}</p><a class="read" href="{{ featured.url | relative_url }}">Read the story <span aria-hidden="true">↗</span></a></div>
+  <div class="art"><img src="{% if featured.thumbnail %}{{ featured.thumbnail | relative_url }}{% else %}{{ '/assets/images/default-post.svg' | relative_url }}{% endif %}" alt="" loading="eager"><span class="art-label" aria-hidden="true">Featured story</span></div>
 </article>
 {% endif %}
-<section id="writing"><div class="sectionhead listhead"><h2>Recent writing</h2><span>{{ site.posts.size }} {% if site.posts.size == 1 %}story{% else %}stories{% endif %}</span></div>
-{% for post in site.posts %}
-<article class="post"><div class="date"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%B %-d, %Y' }}</time></div><div><h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3><p>{{ post.description | default: post.excerpt | strip_html | truncate: 150 | escape }}</p></div><a class="post-arrow" href="{{ post.url | relative_url }}" aria-label="Read {{ post.title | escape }}">↗</a></article>
-{% else %}<p class="empty">Your stories will appear here when you add posts.</p>{% endfor %}
+{% if topics_page and topics_page.topics %}
+<section class="home-topics" aria-labelledby="home-topics-heading">
+  <div class="sectionhead"><h2 id="home-topics-heading">Explore by topic</h2><a class="topic-all" href="{{ '/topics/' | relative_url }}">All topics <span aria-hidden="true">↗</span></a></div>
+  <nav class="topic-menu" aria-label="Explore writing by topic">
+    {% for topic in topics_page.topics %}
+    <a class="topic-link" data-topic-target="topic-{{ topic.name | slugify }}" href="{{ '/topics/' | relative_url }}#topic-{{ topic.name | slugify }}">{{ topic.name | escape }}</a>
+    {% endfor %}
+  </nav>
+</section>
+{% endif %}
+<section id="writing" aria-labelledby="writing-heading">
+  <div class="sectionhead listhead"><h2 id="writing-heading">Recent writing</h2><span>{{ post_count }} {% if post_count == 1 %}story{% else %}stories{% endif %}</span></div>
+  {% if post_count > 0 %}
+  <div class="writing-search" hidden>
+    <label for="writing-search-input">Search stories</label>
+    <div class="search-controls"><input id="writing-search-input" type="search" autocomplete="off" aria-describedby="writing-search-status" placeholder="Title, description or topic"><button id="writing-search-clear" type="button">Clear</button></div>
+    <p id="writing-search-status" class="search-status" aria-live="polite" role="status"></p>
+  </div>
+  {% endif %}
+  <div class="writing-list" id="writing-list">
+  {% assign rendered_count = 0 %}
+  {% for post in all_posts %}
+    {% assign post_epoch = post.date | date: '%s' | plus: 0 %}
+    {% if post_epoch <= now_epoch %}
+      {% assign rendered_count = rendered_count | plus: 1 %}
+      {% capture search_topics %}{% for topic in topics_page.topics %}{% if post.topics contains topic.abbreviation %} {{ topic.name }}{% endif %}{% endfor %}{% endcapture %}
+      {% assign search_description = post.description | default: post.excerpt | strip_html | normalize_whitespace %}
+      <article class="post" data-search="{{ post.title | escape }} {{ search_description | escape }} {{ search_topics | strip | escape }}">
+        <div class="date"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%B %-d, %Y' }}</time></div>
+        <a class="post-thumb" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{% if post.thumbnail %}{{ post.thumbnail | relative_url }}{% else %}{{ '/assets/images/default-post.svg' | relative_url }}{% endif %}" alt="" loading="lazy"></a>
+        <div><h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3><p>{{ post.description | default: post.excerpt | strip_html | truncate: 150 | escape }}</p></div>
+        <a class="post-arrow" href="{{ post.url | relative_url }}" aria-label="Read {{ post.title | escape }}" aria-hidden="true" tabindex="-1">↗</a>
+      </article>
+    {% endif %}
+  {% endfor %}
+  {% unless rendered_count > 0 %}<p class="empty">Your stories will appear here when you add posts.</p>{% endunless %}
+  </div>
+  <p class="empty search-no-results" hidden>No stories match that search.</p>
 </section>
