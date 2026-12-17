@@ -1,0 +1,87 @@
+/* A quiet editorial masthead, shared across the site. */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) auto auto;
+  grid-template-areas: "brand nav owner";
+  align-items: center;
+  gap: 24px;
+  height: auto;
+  min-height: 96px;
+  padding: 16px 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--ink);
+}
+.header .brand { grid-area: brand; min-width: 0; gap: 12px; color: var(--ink); }
+.header .mark {
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font: italic 30px/1 Georgia, serif;
+}
+.header .brandtext { font: 600 25px/1 Georgia, serif; letter-spacing: -.04em; }
+.header .brandtext small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font: 500 10px/1.2 var(--font-body);
+  letter-spacing: .04em;
+}
+.header .owner {
+  grid-area: owner;
+  margin: 0;
+  padding: 0 0 0 20px;
+  border-left: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+.header .owner strong { color: var(--ink); font-size: 12px; }
+.header .owner span { color: var(--muted); font-size: 11px; margin-top: 3px; }
+.header .nav { grid-area: nav; display: flex; align-items: center; gap: 2px; }
+.header .nav .nav-link,
+.header .nav .nav-link.active {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 11px;
+  border: 0;
+  border-radius: 2px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.header .nav .nav-link:hover { background: var(--line); }
+.header .nav .nav-link.active,
+html[data-theme="dark"] .header .nav .nav-link.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+#writing { scroll-margin-top: 160px; }
+@media (max-width: 850px) {
+  .header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "brand owner" "nav nav";
+    gap: 10px 16px;
+    padding: 14px 0 8px;
+  }
+  .header .brand { grid-area: brand; }
+  .header .owner { grid-area: owner; }
+  .header .nav { grid-area: nav; justify-content: space-between; width: 100%; gap: 0; border-top: 1px solid var(--line); padding-top: 6px; }
+  .header .nav .nav-link, .header .nav .nav-link.active { flex: 1 1 0; padding: 8px 4px; font-size: 13px; }
+}
+@media (max-width: 380px) {
+  .header .mark { flex-basis: 40px; width: 40px; height: 40px; font-size: 26px; }
+  .header .brandtext { font-size: 22px; }
+  .header .brandtext small { font-size: 9px; }
+  .header .owner { padding-left: 12px; }
+  .header .owner strong { font-size: 11px; }
+  .header .nav .nav-link, .header .nav .nav-link.active { font-size: 12px; }
+}
