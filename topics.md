@@ -18,9 +18,20 @@ topics:
   <a class="back" href="{{ '/' | relative_url }}">← Back to home</a>
   <h1 id="topics-heading">Topics</h1>
   <p class="topics-intro">Choose a topic to explore its posts.</p>
-  <nav class="topic-menu" aria-label="Choose a topic">
+  <nav class="topic-menu topic-grid" aria-label="Choose a topic">
     {% for topic in page.topics %}
-    <a class="topic-link" data-topic-target="topic-{{ topic.name | slugify }}" href="#topic-{{ topic.name | slugify }}">{{ topic.name | escape }}</a>
+      {% assign topic_image = nil %}
+      {% for post in all_posts %}
+        {% assign post_epoch = post.date | date: '%s' | plus: 0 %}
+        {% if post_epoch <= now_epoch and post.topics contains topic.abbreviation and post.thumbnail %}
+          {% assign topic_image = post.thumbnail %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
+      <a class="topic-link topic-card" data-topic-target="topic-{{ topic.name | slugify }}" href="#topic-{{ topic.name | slugify }}">
+        <img class="topic-card-image" src="{{ topic_image | default: '/assets/images/default-post.svg' | relative_url }}" alt="" loading="lazy">
+        <span class="topic-card-name">{{ topic.name | escape }}</span>
+      </a>
     {% endfor %}
   </nav>
   {% for topic in page.topics %}
