@@ -24,6 +24,7 @@ layout: default
   <div class="art"><img src="{% if featured.thumbnail %}{{ featured.thumbnail | relative_url }}{% else %}{{ '/assets/images/default-post.svg' | relative_url }}{% endif %}" alt="" loading="eager"><span class="art-label" aria-hidden="true">Featured story</span></div>
 </article>
 {% endif %}
+{% if post_count > 0 %}
 {% if topics_page and topics_page.topics %}
 <section class="home-topics" aria-labelledby="home-topics-heading">
   <div class="sectionhead"><h2 id="home-topics-heading">Explore by topic</h2><a class="topic-all" href="{{ '/topics/' | relative_url }}">All topics <span aria-hidden="true">↗</span></a></div>
@@ -55,8 +56,9 @@ layout: default
   </ul>
   <p class="saved-status" role="status" aria-live="polite"></p>
 </section>
+{% endif %}
 <section id="writing" aria-labelledby="writing-heading">
-  <div class="sectionhead listhead"><h2 id="writing-heading">Recent writing</h2><span>{{ post_count }} {% if post_count == 1 %}story{% else %}stories{% endif %}</span></div>
+  <div class="sectionhead listhead"><h2 id="writing-heading">Recent writing</h2>{% if post_count > 0 %}<span>{{ post_count }} {% if post_count == 1 %}story{% else %}stories{% endif %}</span>{% endif %}</div>
   {% if post_count > 0 %}
   <div class="writing-search" hidden>
     <label for="writing-search-input">Search stories</label>
@@ -83,7 +85,13 @@ layout: default
       </article>
     {% endif %}
   {% endfor %}
-  {% unless rendered_count > 0 %}<p class="empty">Your stories will appear here when you add posts.</p>{% endunless %}
+  {% unless rendered_count > 0 %}
+  <div class="writing-welcome">
+    <h3>A little more to come.</h3>
+    <p>There are no stories published here yet. In the meantime, get to know the person behind NIO.</p>
+    <a href="{{ '/about/' | relative_url }}">About NIO <span aria-hidden="true">↗</span></a>
+  </div>
+  {% endunless %}
   </div>
   <p class="empty search-no-results" hidden>No stories match that search.</p>
 </section>
