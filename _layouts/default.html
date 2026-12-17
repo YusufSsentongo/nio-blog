@@ -77,6 +77,7 @@
   <script src="{{ '/assets/js/reading-progress.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>
   {% endif %}
   <link rel="stylesheet" href="{{ '/assets/css/header.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
+  {% if page.url == '/topics/' %}<link rel="stylesheet" href="{{ '/assets/css/topic-grid.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">{% endif %}
   <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
   <script src="{{ '/assets/js/settings.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>
   {% if page.layout == 'post' %}
