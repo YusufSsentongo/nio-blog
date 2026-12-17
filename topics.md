@@ -54,7 +54,7 @@ topics:
         </article>
       {% endif %}
     {% endfor %}
-    {% if matched_count == 0 %}<p class="empty">No posts in this topic yet.</p>{% endif %}
+    {% if matched_count == 0 %}<p class="empty">There are no stories in this topic yet.</p>{% endif %}
   </section>
   {% endfor %}
 </section>

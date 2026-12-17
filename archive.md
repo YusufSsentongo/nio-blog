@@ -35,5 +35,5 @@ permalink: /archive/
     {% endif %}
   {% endfor %}
   {% if current_month != '' %}</ul></section></div>{% endif %}
-  {% if visible_count == 0 %}<p class="empty">No published stories yet.</p>{% endif %}
+  {% if visible_count == 0 %}<p class="empty">There are no stories in the archive yet.</p>{% endif %}
 </section>

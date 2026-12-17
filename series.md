@@ -40,5 +40,5 @@ permalink: /series/
       {% endif %}
     {% endif %}
   {% endfor %}
-  {% if series_count == 0 %}<p class="empty">No article series yet.</p>{% endif %}
+  {% if series_count == 0 %}<p class="empty">There are no article series to explore yet.</p>{% endif %}
 </section>

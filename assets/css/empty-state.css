@@ -1,0 +1,27 @@
+/* A quiet welcome for a blog without published stories. */
+.writing-welcome {
+  border: 1px solid var(--line);
+  background: var(--white);
+  padding: clamp(26px, 4vw, 48px);
+}
+.writing-welcome h3 {
+  margin: 0 0 12px;
+  color: var(--ink);
+  font: 400 clamp(28px, 4vw, 40px)/1.16 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.035em;
+}
+.writing-welcome p {
+  max-width: 34rem;
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.writing-welcome a {
+  display: inline-block;
+  padding: 4px 0;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
