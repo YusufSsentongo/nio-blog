@@ -1,0 +1,48 @@
+/* Topic cards keep a consistent shape, even when titles wrap. */
+.topics-page .topic-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+.topics-page .topic-grid .topic-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  text-decoration: none;
+}
+.topics-page .topic-card-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #e7e7e4;
+}
+.topics-page .topic-card-name {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.topics-page .topic-grid .topic-card:hover,
+.topics-page .topic-grid .topic-card:focus-visible { border-color: var(--ink); }
+.topics-page .topic-grid .topic-card.selected,
+html[data-theme="dark"] .topics-page .topic-grid .topic-card.selected {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+@media (max-width: 767px) {
+  .topics-page .topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
+@media (max-width: 380px) {
+  .topics-page .topic-card-name { font-size: 12px; }
+}
