@@ -10,7 +10,8 @@
   const get = (key) => { try { return localStorage.getItem(key); } catch (e) { return null; } };
   const save = (key, value) => { try { localStorage.setItem(key, value); } catch (e) {} };
   const remove = (key) => { try { localStorage.removeItem(key); } catch (e) {} };
-  theme.value = ['light', 'dark', 'system'].includes(get('nio-theme')) ? get('nio-theme') : 'system';
+  const themes = Array.from(theme.options, option => option.value);
+  theme.value = themes.includes(get('nio-theme')) ? get('nio-theme') : 'system';
   size.value = ['small', 'normal', 'large', 'extra-large'].includes(get('nio-text-size')) ? get('nio-text-size') : 'normal';
   lineSpacing.value = ['compact', 'comfortable', 'spacious'].includes(get('nio-line-spacing')) ? get('nio-line-spacing') : 'comfortable';
   const apply = () => {
